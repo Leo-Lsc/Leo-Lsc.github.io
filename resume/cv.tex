@@ -1,6 +1,6 @@
 % !TEX program = pdflatex
 %-------------------------
-% Resume in LaTeX (English)
+% Resume in LaTeX (English — Apple-Minimalist Tech & Research Style)
 % Author : Sicheng Lai
 % License : MIT
 %------------------------
@@ -21,37 +21,54 @@
 \input{glyphtounicode}
 \pdfgentounicode=1
 
+%----------APPLE-MINIMALIST COLOR PALETTE----------
+\definecolor{ink}{HTML}{1D1D1F}
+\definecolor{muted}{HTML}{52525B}
+\definecolor{rulecolor}{HTML}{D4D4D8}
+\definecolor{linkcolor}{HTML}{0055B3}
+
 %----------MARGINS & LAYOUT----------
-\addtolength{\oddsidemargin}{-0.6in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1.19in}
-\addtolength{\topmargin}{-0.7in}
-\addtolength{\textheight}{1.4in}
+\addtolength{\oddsidemargin}{-0.58in}
+\addtolength{\evensidemargin}{-0.58in}
+\addtolength{\textwidth}{1.16in}
+\addtolength{\topmargin}{-0.68in}
+\addtolength{\textheight}{1.36in}
 \urlstyle{same}
 
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
+\color{ink}
 
 %----------SECTION FORMATTING----------
 \titleformat{\section}{
-  \vspace{-4pt}\color{blue!70}\scshape\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+  \vspace{-3pt}\color{ink}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\vspace{1pt}{\color{rulecolor}\titlerule[0.5pt]}\vspace{-5pt}]
 
 %----------CUSTOM COMMANDS----------
 \newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-1pt}}
-  }
+  \item\small{\color{ink}#1\vspace{-1pt}}
 }
 
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
+  \vspace{-1pt}\item
     \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \small\textbf{#2} \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-6pt}
+      \textbf{\color{ink}#1} & {\small\color{muted}#2} \\
+      {\small\itshape\color{muted}#3} & {\small\itshape\color{muted}#4} \\
+    \end{tabular*}\vspace{-5pt}
 }
+
+\newcommand{\pubEntry}[4]{
+  \vspace{-1pt}\item
+    \begin{tabularx}{1.0\textwidth}{@{}>{\raggedright\arraybackslash}X @{\hspace{1.5em}} r@{}}
+      \textbf{\color{ink}#1} & {\small\textbf{\color{ink}#2}}
+    \end{tabularx}\par\vspace{1.5pt}
+    {\small\color{muted}#3}\par\vspace{2pt}
+    {\footnotesize #4}\vspace{3pt}
+}
+
+\definecolor{dotcolor}{HTML}{A1A1AA}
+\newcommand{\sep}{\enspace{\color{dotcolor}\textperiodcentered}\enspace}
 
 \renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
@@ -59,7 +76,7 @@
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=1pt, topsep=2pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in, itemsep=1.5pt, topsep=2pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 %-------------------------------------------
@@ -69,14 +86,15 @@
 
 %----------HEADING----------
 \begin{center}
-    {\huge\textbf{Sicheng Lai}} \\[0.35em]
-    {\small\color{blue!70}
-        \faPhone\ +86 158-2077-8080 \quad
-        \faEnvelope\ \href{mailto:slaiag@connect.ust.hk}{slaiag@connect.ust.hk} \quad
-        \faGlobe\ \href{https://sichenglai.com/}{sichenglai.com} \quad
-        \faGithub\ \href{https://github.com/Leo-Lsc}{Leo-Lsc}
+    {\fontsize{21pt}{25pt}\selectfont\textbf{\color{ink}Sicheng Lai}} \\[0.45em]
+    {\small\color{muted}
+        \faPhone*\ +86 158-2077-8080 \sep
+        \href{mailto:slaiag@connect.ust.hk}{\color{muted}\faEnvelope\ slaiag@connect.ust.hk} \sep
+        \href{https://sichenglai.com/}{\color{muted}\faGlobe\ sichenglai.com} \sep
+        \href{https://github.com/Leo-Lsc}{\color{muted}\faGithub\ github.com/Leo-Lsc}
     }
 \end{center}
+\vspace{-4pt}
 
 %-----------EDUCATION-----------
 \section{Education}
@@ -94,24 +112,23 @@
 
 %-----------PUBLICATIONS-----------
 \section{Publications}
+\vspace{1pt}
+{\footnotesize\color{muted}\textsuperscript{\textdagger} Equal Contribution \quad \textsuperscript{*} Corresponding Author}
+\vspace{-3pt}
 
-{\small \textsuperscript{\textdagger} Equal Contribution. \quad \textsuperscript{*} Corresponding Author.}
+\resumeSubHeadingListStart
+  \pubEntry
+    {SimulCost: A Cost-Aware Benchmark for Automating Physics Simulations with LLMs}
+    {ICML 2026}
+    {Yadi Cao\textsuperscript{\textdagger}, \underline{\textbf{\color{ink}Sicheng Lai}}\textsuperscript{\textdagger}, Jiahe Huang\textsuperscript{\textdagger}, Yang Zhang\textsuperscript{\textdagger}, Zach Lawrence\textsuperscript{\textdagger}, Rohan Bhakta\textsuperscript{\textdagger}, Izzy F. Thomas\textsuperscript{\textdagger}, Mingyun Cao\textsuperscript{\textdagger}, Chung-Hao Tsai, Zihao Zhou, Yidong Zhao, Hao Liu, Alessandro Marinoni, Alexey Arefiev, and Rose Yu\textsuperscript{*}}
+    {\href{https://icml.cc/virtual/2026/poster/60755}{\color{linkcolor}ICML Poster} \sep \href{https://arxiv.org/abs/2603.20253}{\color{linkcolor}arXiv} \sep \href{https://github.com/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Code} \sep \href{https://huggingface.co/datasets/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Dataset} \sep \href{https://sichenglai.com/SimulCost-Website/}{\color{linkcolor}Project Website}}
 
-\vspace{0.4em}
-
-\noindent
-Yadi Cao\textsuperscript{\textdagger}, \underline{\textbf{Sicheng Lai}}\textsuperscript{\textdagger}, Jiahe Huang\textsuperscript{\textdagger}, Yang Zhang\textsuperscript{\textdagger}, Zach Lawrence\textsuperscript{\textdagger}, Rohan Bhakta\textsuperscript{\textdagger}, Izzy F. Thomas\textsuperscript{\textdagger}, Mingyun Cao\textsuperscript{\textdagger}, Chung-Hao Tsai, Zihao Zhou, Yidong Zhao, Hao Liu, Alessandro Marinoni, Alexey Arefiev, and Rose Yu\textsuperscript{*} \\[2pt]
-``SimulCost: A Cost-Aware Benchmark for Automating Physics Simulations with LLMs''. \\[2pt]
-\href{https://icml.cc/virtual/2026/poster/60755}{\textcolor{blue!70}{\textit{ICML 2026}}}.
-\href{https://leo-lsc.github.io/SimulCost-Website/}{\textcolor{blue!70}{\textit{Project Website}}}.
-
-\vspace{0.55em}
-
-\noindent
-\underline{\textbf{Sicheng Lai}}\textsuperscript{\textdagger}, Dingjie Song\textsuperscript{\textdagger}, Mingxuan Wang, Shunian Chen, Lichao Sun\textsuperscript{*}, and Benyou Wang\textsuperscript{*} \\[2pt]
-``Both Text and Images Leaked! A Systematic Analysis of Data Contamination in Multimodal LLM''. \\[2pt]
-\href{https://icml.cc/virtual/2025/51035}{\textcolor{blue!70}{\textit{ICML 2025 DIG-BUGs Oral}}}.
-\href{https://aclanthology.org/2025.findings-emnlp.556/}{\textcolor{blue!70}{\textit{EMNLP 2025 Findings}}}.
+  \pubEntry
+    {Both Text and Images Leaked! A Systematic Analysis of Data Contamination in Multimodal LLM}
+    {EMNLP 2025 Findings}
+    {\underline{\textbf{\color{ink}Sicheng Lai}}\textsuperscript{\textdagger}, Dingjie Song\textsuperscript{\textdagger}, Mingxuan Wang, Shunian Chen, Lichao Sun\textsuperscript{*}, and Benyou Wang\textsuperscript{*}}
+    {{\color{ink}\textbf{ICML 2025 DIG-BUGs Workshop (Oral)}} \sep \href{https://aclanthology.org/2025.findings-emnlp.556/}{\color{linkcolor}ACL Anthology} \sep \href{https://arxiv.org/abs/2411.03823}{\color{linkcolor}arXiv} \sep \href{https://github.com/MLLM-Data-Contamination/MM-Detect}{\color{linkcolor}Code} \sep \href{https://icml.cc/virtual/2025/51035}{\color{linkcolor}Oral Talk}}
+\resumeSubHeadingListEnd
 
 %-----------INTERNSHIPS-----------
 % Uncomment and fill in the skeleton below when adding new internships:
@@ -119,7 +136,7 @@ Yadi Cao\textsuperscript{\textdagger}, \underline{\textbf{Sicheng Lai}}\textsupe
 % \resumeSubHeadingListStart
 %   \resumeSubheading
 %     {Company Name}{Start Month Year -- End Month Year}
-%     {Role Title (e.g., Machine Learning / LLM Intern) $|$ Team / Department}{City, Country}
+%     {Role Title (e.g., LLM / Machine Learning Intern) $\cdot$ Team / Department}{City, Country}
 %     \resumeItemListStart
 %       \resumeItem{Designed and implemented [system / algorithm / pipeline] using [\textit{PyTorch / vLLM / framework}] to address [problem].}
 %       \resumeItem{Optimized [training / inference / data curation workflow], improving [metric] from XX\% to XX\% (or reducing latency by XX\%).}
@@ -127,10 +144,22 @@ Yadi Cao\textsuperscript{\textdagger}, \underline{\textbf{Sicheng Lai}}\textsupe
 % \resumeSubHeadingListEnd
 
 %-----------HONORS-----------
-\section{Honors}
+\section{Honors \& Awards}
+\vspace{1pt}
 \noindent
-\textbf{Outstanding Graduate} \hfill 2026 \\[2pt]
-\textbf{Dean's List} \hfill 2022 -- 2025 \\[2pt]
-\textbf{Undergraduate Research Awards} \hfill 2024 -- 2025
+\begin{tabular*}{1.0\textwidth}{@{\extracolsep{\fill}}l r}
+  \textbf{\color{ink}Outstanding Graduate}, CUHK-Shenzhen & {\small\color{muted}2026} \\[3pt]
+  \textbf{\color{ink}Dean's List}, CUHK-Shenzhen & {\small\color{muted}2022 -- 2025} \\[3pt]
+  \textbf{\color{ink}Undergraduate Research Awards}, CUHK-Shenzhen & {\small\color{muted}2024 -- 2025}
+\end{tabular*}
+
+%-----------TECHNICAL SKILLS (OPTIONAL SKELETON)-----------
+% Uncomment for tech industry roles (Google / Anthropic / ByteDance / Tencent):
+% \section{Technical Skills}
+% \vspace{1pt}
+% {\small
+% \noindent\textbf{Languages \& Systems:} Python, C/C++, SQL, Linux, Docker, Git, SLURM \\[2pt]
+% \textbf{LLM \& Machine Learning:} PyTorch, Transformers, vLLM, SGLang, DeepSpeed, Accelerate, Evaluation \& Data Curation
+% }
 
 \end{document}

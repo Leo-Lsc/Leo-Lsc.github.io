@@ -1,7 +1,7 @@
 % !TEX program = xelatex
 %-------------------------
-% Resume in LaTeX (Chinese-English Hybrid)
-% Author : Sicheng Lai
+% Resume in LaTeX (Chinese — Apple PingFang SC Minimalist Tech Style)
+% Author : Sicheng Lai (赖思丞)
 % License : MIT
 %------------------------
 
@@ -18,10 +18,15 @@
 \usepackage{graphicx}
 \usepackage{fontspec}
 
-% 西文字体使用 macOS 内置 Charter（与英文版风格一致），中文使用系统黑体/宋体组合
-\setmainfont{Charter}
+% 西文采用 Apple 系统 Helvetica Neue，中文全局切换至 ctex 无衬线（macOS 原生 PingFang SC Regular + Semibold）
+\setsansfont{Helvetica Neue}
+\renewcommand{\familydefault}{\sfdefault}
 
-\definecolor{SlateGrey}{HTML}{3A3A3A}
+%----------APPLE-MINIMALIST COLOR PALETTE----------
+\definecolor{ink}{HTML}{1D1D1F}
+\definecolor{muted}{HTML}{52525B}
+\definecolor{rulecolor}{HTML}{D4D4D8}
+\definecolor{linkcolor}{HTML}{0055B3}
 
 %----------MARGINS & LAYOUT (A4)----------
 \addtolength{\oddsidemargin}{-0.58in}
@@ -34,29 +39,39 @@
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
-\linespread{1.08}
+\linespread{1.12}
+\color{ink}
 
 %----------SECTION FORMATTING----------
-% 中文无小型大写字母（\scshape），标题统一采用无衬线黑体加粗
 \titleformat{\section}{
-  \vspace{-4pt}\color{blue!70}\sffamily\heiti\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
+  \vspace{-2pt}\color{ink}\raggedright\large\bfseries
+}{}{0em}{}[\vspace{2pt}{\color{rulecolor}\titlerule[0.5pt]}\vspace{-4pt}]
 
 %----------CUSTOM COMMANDS----------
-% 注意：中文切忌套用 \textit（会渲染为楷体），副标题使用深灰常规字重区分层级
+% 中文不使用 \textit（防止回退楷体），通过色彩灰阶与字重建立清晰视觉层级
 \newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-1pt}}
-  }
+  \item\small{\color{ink}#1\vspace{-1pt}}
 }
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-1pt}\item
     \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & {\small\textbf{#2}} \\
-      {\small\color{SlateGrey}#3} & {\small\color{SlateGrey}#4} \\
-    \end{tabular*}\vspace{-5pt}
+      \textbf{\color{ink}#1} & {\small\color{muted}#2} \\
+      {\small\color{muted}#3} & {\small\color{muted}#4} \\
+    \end{tabular*}\vspace{-4pt}
 }
+
+\newcommand{\pubEntry}[4]{
+  \vspace{-1pt}\item
+    \begin{tabularx}{1.0\textwidth}{@{}>{\raggedright\arraybackslash}X @{\hspace{1.5em}} r@{}}
+      \textbf{\color{ink}#1} & {\small\textbf{\color{ink}#2}}
+    \end{tabularx}\par\vspace{1.5pt}
+    {\small\color{muted}#3}\par\vspace{2pt}
+    {\footnotesize #4}\vspace{4pt}
+}
+
+\definecolor{dotcolor}{HTML}{A1A1AA}
+\newcommand{\sep}{\enspace{\color{dotcolor}\textperiodcentered}\enspace}
 
 \renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
@@ -74,15 +89,15 @@
 
 %----------HEADING----------
 \begin{center}
-    % 若中文名用字有误，直接替换此处即可；附英文名便于与下方英文论文署名对应
-    {\huge\sffamily\heiti\bfseries 赖思成} \enspace {\Large\textbf{Sicheng Lai}} \\[0.4em]
-    {\small\color{blue!70}
-        \faPhone\ +86 158-2077-8080 \quad
-        \faEnvelope\ \href{mailto:slaiag@connect.ust.hk}{slaiag@connect.ust.hk} \quad
-        \faGlobe\ \href{https://sichenglai.com/}{sichenglai.com} \quad
-        \faGithub\ \href{https://github.com/Leo-Lsc}{Leo-Lsc}
+    {\fontsize{21pt}{26pt}\selectfont\bfseries\color{ink}赖思丞} \\[0.45em]
+    {\small\color{muted}
+        \faPhone*\ +86 158-2077-8080 \sep
+        \href{mailto:slaiag@connect.ust.hk}{\color{muted}\faEnvelope\ slaiag@connect.ust.hk} \sep
+        \href{https://sichenglai.com/}{\color{muted}\faGlobe\ sichenglai.com} \sep
+        \href{https://github.com/Leo-Lsc}{\color{muted}\faGithub\ github.com/Leo-Lsc}
     }
 \end{center}
+\vspace{-4pt}
 
 %-----------EDUCATION-----------
 \section{教育经历}
@@ -100,24 +115,23 @@
 
 %-----------PUBLICATIONS-----------
 \section{论文发表}
+\vspace{1pt}
+{\footnotesize\color{muted}\textsuperscript{\textdagger} 共同第一作者 \quad \textsuperscript{*} 通讯作者}
+\vspace{-3pt}
 
-{\small \textsuperscript{\textdagger} 共同第一作者 \quad \textsuperscript{*} 通讯作者}
+\resumeSubHeadingListStart
+  \pubEntry
+    {SimulCost: A Cost-Aware Benchmark for Automating Physics Simulations with LLMs}
+    {ICML 2026}
+    {Yadi Cao\textsuperscript{\textdagger}, \underline{\textbf{\color{ink}Sicheng Lai}}\textsuperscript{\textdagger}, Jiahe Huang\textsuperscript{\textdagger}, Yang Zhang\textsuperscript{\textdagger}, Zach Lawrence\textsuperscript{\textdagger}, Rohan Bhakta\textsuperscript{\textdagger}, Izzy F. Thomas\textsuperscript{\textdagger}, Mingyun Cao\textsuperscript{\textdagger}, Chung-Hao Tsai, Zihao Zhou, Yidong Zhao, Hao Liu, Alessandro Marinoni, Alexey Arefiev, and Rose Yu\textsuperscript{*}}
+    {\href{https://icml.cc/virtual/2026/poster/60755}{\color{linkcolor}ICML Poster} \sep \href{https://arxiv.org/abs/2603.20253}{\color{linkcolor}arXiv} \sep \href{https://github.com/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Code} \sep \href{https://huggingface.co/datasets/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Dataset} \sep \href{https://sichenglai.com/SimulCost-Website/}{\color{linkcolor}Project Website}}
 
-\vspace{0.4em}
-
-\noindent
-Yadi Cao\textsuperscript{\textdagger}, \underline{\textbf{Sicheng Lai}}\textsuperscript{\textdagger}, Jiahe Huang\textsuperscript{\textdagger}, Yang Zhang\textsuperscript{\textdagger}, Zach Lawrence\textsuperscript{\textdagger}, Rohan Bhakta\textsuperscript{\textdagger}, Izzy F. Thomas\textsuperscript{\textdagger}, Mingyun Cao\textsuperscript{\textdagger}, Chung-Hao Tsai, Zihao Zhou, Yidong Zhao, Hao Liu, Alessandro Marinoni, Alexey Arefiev, and Rose Yu\textsuperscript{*} \\[2pt]
-``SimulCost: A Cost-Aware Benchmark for Automating Physics Simulations with LLMs''. \\[2pt]
-\href{https://icml.cc/virtual/2026/poster/60755}{\textcolor{blue!70}{\textit{ICML 2026}}}.
-\href{https://leo-lsc.github.io/SimulCost-Website/}{\textcolor{blue!70}{\textit{Project Website}}}.
-
-\vspace{0.55em}
-
-\noindent
-\underline{\textbf{Sicheng Lai}}\textsuperscript{\textdagger}, Dingjie Song\textsuperscript{\textdagger}, Mingxuan Wang, Shunian Chen, Lichao Sun\textsuperscript{*}, and Benyou Wang\textsuperscript{*} \\[2pt]
-``Both Text and Images Leaked! A Systematic Analysis of Data Contamination in Multimodal LLM''. \\[2pt]
-\href{https://icml.cc/virtual/2025/51035}{\textcolor{blue!70}{\textit{ICML 2025 DIG-BUGs Oral}}}.
-\href{https://aclanthology.org/2025.findings-emnlp.556/}{\textcolor{blue!70}{\textit{EMNLP 2025 Findings}}}.
+  \pubEntry
+    {Both Text and Images Leaked! A Systematic Analysis of Data Contamination in Multimodal LLM}
+    {EMNLP 2025 Findings}
+    {\underline{\textbf{\color{ink}Sicheng Lai}}\textsuperscript{\textdagger}, Dingjie Song\textsuperscript{\textdagger}, Mingxuan Wang, Shunian Chen, Lichao Sun\textsuperscript{*}, and Benyou Wang\textsuperscript{*}}
+    {{\color{ink}\textbf{ICML 2025 DIG-BUGs Workshop (Oral)}} \sep \href{https://aclanthology.org/2025.findings-emnlp.556/}{\color{linkcolor}ACL Anthology} \sep \href{https://arxiv.org/abs/2411.03823}{\color{linkcolor}arXiv} \sep \href{https://github.com/MLLM-Data-Contamination/MM-Detect}{\color{linkcolor}Code} \sep \href{https://icml.cc/virtual/2025/51035}{\color{linkcolor}Oral Talk}}
+\resumeSubHeadingListEnd
 
 %-----------INTERNSHIPS-----------
 % 填入新实习经历时取消下方注释即可：
@@ -125,18 +139,30 @@ Yadi Cao\textsuperscript{\textdagger}, \underline{\textbf{Sicheng Lai}}\textsupe
 % \resumeSubHeadingListStart
 %   \resumeSubheading
 %     {公司名称}{2026.XX -- 2026.XX}
-%     {岗位名称 $|$ 部门/团队名称}{深圳}
+%     {岗位名称 $\cdot$ 部门/团队名称}{深圳}
 %     \resumeItemListStart
-%       \resumeItem{围绕 [核心业务场景]，设计并实现基于 [模型/框架英文名，如 \textit{Qwen2.5} / \textit{vLLM}] 的技术方案，解决 [关键痛点]。}
+%       \resumeItem{围绕 [核心业务场景]，设计并实现基于 [模型/框架英文名，如 Qwen2.5 / vLLM] 的技术方案，解决 [关键痛点]。}
 %       \resumeItem{构建 [数据清洗/训练微调/推理加速] 链路，在 [评测集或线上指标] 上将准确率从 XX\% 提升至 XX\% (或降低延迟 XX\%)。}
 %     \resumeItemListEnd
 % \resumeSubHeadingListEnd
 
 %-----------HONORS-----------
 \section{荣誉奖项}
+\vspace{1pt}
 \noindent
-\textbf{杰出毕业生} \hfill 2026 \\[3pt]
-\textbf{院长嘉许名单} \hfill 2022 -- 2025 \\[3pt]
-\textbf{本科生科研奖} \hfill 2024 -- 2025
+\begin{tabular*}{1.0\textwidth}{@{\extracolsep{\fill}}l r}
+  \textbf{\color{ink}杰出毕业生}{\small\color{muted}，香港中文大学（深圳）} & {\small\color{muted}2026} \\[3pt]
+  \textbf{\color{ink}院长嘉许名单}{\small\color{muted}，香港中文大学（深圳）} & {\small\color{muted}2022 -- 2025} \\[3pt]
+  \textbf{\color{ink}本科生科研奖}{\small\color{muted}，香港中文大学（深圳）} & {\small\color{muted}2024 -- 2025}
+\end{tabular*}
+
+%-----------TECHNICAL SKILLS (OPTIONAL SKELETON)-----------
+% 投递研发/算法岗需要补充技能栈时取消下方注释即可：
+% \section{专业技能}
+% \vspace{1pt}
+% {\small
+% \noindent\textbf{编程语言与系统：}Python, C/C++, SQL, Linux, Docker, Git, SLURM \\[2pt]
+% \textbf{大模型与机器学习：}PyTorch, Transformers, vLLM, SGLang, DeepSpeed, Accelerate, 数据治理与模型评测
+% }
 
 \end{document}

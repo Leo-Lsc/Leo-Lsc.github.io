@@ -15,16 +15,9 @@ export interface UpdateItem {
   html: string;
 }
 
-// Chronological updates (YYYY.MM). Add new milestones (e.g., internship onboarding, paper acceptances) at the top.
+// Chronological CS / research / career milestones (YYYY.MM).
+// Add new milestones (e.g., internship onboarding month, paper acceptances) at the top.
 export const updates: UpdateItem[] = [
-  {
-    date: "2026.09",
-    html: `Started M.Sc. in Big Data Technology at <strong>HKUST</strong>.`,
-  },
-  {
-    date: "2026.07",
-    html: `Graduated from <strong>CUHK-Shenzhen</strong> with a B.Eng. in Computer Science and Engineering (<em>Outstanding Graduate</em>).`,
-  },
   {
     date: "2026.05",
     html: `<a href="https://icml.cc/virtual/2026/poster/60755" target="_blank" rel="noopener noreferrer">SimulCost</a> was accepted to <strong>ICML 2026</strong>.`,
@@ -39,6 +32,6 @@ export const updates: UpdateItem[] = [
   },
   {
     date: "2025.03",
-    html: `Joined <strong>UC San Diego</strong> as an exchange student, working with <a href="https://roseyu.com/" target="_blank" rel="noopener noreferrer">Prof. Rose Yu</a> and <a href="https://eydcao.github.io/" target="_blank" rel="noopener noreferrer">Dr. Yadi Cao</a>.`,
+    html: `Joined <strong>UC San Diego</strong> as an undergraduate research assistant, working with <a href="https://roseyu.com/" target="_blank" rel="noopener noreferrer">Prof. Rose Yu</a> and <a href="https://eydcao.github.io/" target="_blank" rel="noopener noreferrer">Prof. Yadi Cao</a>.`,
   },
 ];
