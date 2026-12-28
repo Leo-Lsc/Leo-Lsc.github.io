@@ -5,4 +5,6 @@ export const profile = {
   email: "sichenglai@link.cuhk.edu.cn",
   avatarPath: "/avatar.jpg",
   cvPath: "/cv.pdf",
+  cvEnPath: "/cv.pdf",
+  cvZhPath: "/cv-zh.pdf",
 };

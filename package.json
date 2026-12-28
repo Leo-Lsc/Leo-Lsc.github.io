@@ -1,24 +1,23 @@
 {
   "name": "leo-lsc.github.io",
   "version": "1.0.0",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:cv": "latexmk -pdf -interaction=nonstopmode -file-line-error -outdir=public resume/cv.tex && latexmk -xelatex -interaction=nonstopmode -file-line-error -outdir=public resume/cv-zh.tex && latexmk -c -outdir=public resume/cv.tex resume/cv-zh.tex && rm -f public/*.xdv public/*.synctex.gz",
     "preview": "astro preview"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Leo-Lsc/Leo-Lsc.github.io.git"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/Leo-Lsc/Leo-Lsc.github.io/issues"
   },
-  "homepage": "https://github.com/Leo-Lsc/Leo-Lsc.github.io#readme",
-  "description": "",
+  "homepage": "https://sichenglai.com",
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^5.17.1",

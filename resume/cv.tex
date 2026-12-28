@@ -1,0 +1,136 @@
+% !TEX program = pdflatex
+%-------------------------
+% Resume in LaTeX (English)
+% Author : Sicheng Lai
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+%----------MARGINS & LAYOUT----------
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-0.7in}
+\addtolength{\textheight}{1.4in}
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+%----------SECTION FORMATTING----------
+\titleformat{\section}{
+  \vspace{-4pt}\color{blue!70}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%----------CUSTOM COMMANDS----------
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-1pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \small\textbf{#2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=1pt, topsep=2pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\huge\textbf{Sicheng Lai}} \\[0.35em]
+    {\small\color{blue!70}
+        \faPhone\ +86 158-2077-8080 \quad
+        \faEnvelope\ \href{mailto:slaiag@connect.ust.hk}{slaiag@connect.ust.hk} \quad
+        \faGlobe\ \href{https://sichenglai.com/}{sichenglai.com} \quad
+        \faGithub\ \href{https://github.com/Leo-Lsc}{Leo-Lsc}
+    }
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {The Hong Kong University of Science and Technology}{Sep. 2026 -- Oct. 2028}
+    {M.Sc. in Big Data Technology}{Hong Kong}
+  \resumeSubheading
+    {The Chinese University of Hong Kong, Shenzhen}{Sep. 2022 -- Jul. 2026}
+    {B.Eng. in Computer Science and Engineering}{Shenzhen, China}
+  \resumeSubheading
+    {University of California, San Diego}{Mar. 2025 -- Jul. 2025}
+    {Exchange Student in Computer Science and Engineering}{La Jolla, CA, USA}
+\resumeSubHeadingListEnd
+
+%-----------PUBLICATIONS-----------
+\section{Publications}
+
+{\small \textsuperscript{\textdagger} Equal Contribution. \quad \textsuperscript{*} Corresponding Author.}
+
+\vspace{0.4em}
+
+\noindent
+Yadi Cao\textsuperscript{\textdagger*}, \underline{\textbf{Sicheng Lai}}\textsuperscript{\textdagger}, Jiahe Huang\textsuperscript{\textdagger}, Yang Zhang\textsuperscript{\textdagger}, Zach Lawrence\textsuperscript{\textdagger}, Rohan Bhakta\textsuperscript{\textdagger}, Izzy F. Thomas\textsuperscript{\textdagger}, Mingyun Cao\textsuperscript{\textdagger}, Chung-Hao Tsai, Zihao Zhou, Yidong Zhao, Hao Liu, Alessandro Marinoni, Alexey Arefiev, and Rose Yu\textsuperscript{*} \\[2pt]
+``SimulCost: A Cost-Aware Benchmark for Automating Physics Simulations with LLMs''. \\[2pt]
+\href{https://icml.cc/virtual/2026/poster/60755}{\textcolor{blue!70}{\textit{ICML 2026}}}.
+\href{https://leo-lsc.github.io/SimulCost-Website/}{\textcolor{blue!70}{\textit{Project Website}}}.
+
+\vspace{0.55em}
+
+\noindent
+\underline{\textbf{Sicheng Lai}}\textsuperscript{\textdagger}, Dingjie Song\textsuperscript{\textdagger}, Mingxuan Wang, Shunian Chen, Lichao Sun\textsuperscript{*}, and Benyou Wang\textsuperscript{*} \\[2pt]
+``Both Text and Images Leaked! A Systematic Analysis of Data Contamination in Multimodal LLM''. \\[2pt]
+\href{https://icml.cc/virtual/2025/51035}{\textcolor{blue!70}{\textit{ICML 2025 DIG-BUGs Oral}}}.
+\href{https://aclanthology.org/2025.findings-emnlp.556/}{\textcolor{blue!70}{\textit{EMNLP 2025 Findings}}}.
+
+%-----------INTERNSHIPS-----------
+% Uncomment and fill in the skeleton below when adding new internships:
+% \section{Internships}
+% \resumeSubHeadingListStart
+%   \resumeSubheading
+%     {Company Name}{Start Month Year -- End Month Year}
+%     {Role Title (e.g., Machine Learning / LLM Intern) $|$ Team / Department}{City, Country}
+%     \resumeItemListStart
+%       \resumeItem{Designed and implemented [system / algorithm / pipeline] using [\textit{PyTorch / vLLM / framework}] to address [problem].}
+%       \resumeItem{Optimized [training / inference / data curation workflow], improving [metric] from XX\% to XX\% (or reducing latency by XX\%).}
+%     \resumeItemListEnd
+% \resumeSubHeadingListEnd
+
+%-----------HONORS-----------
+\section{Honors}
+\noindent
+\textbf{Outstanding Graduate} \hfill 2026 \\[2pt]
+\textbf{Dean's List} \hfill 2022 -- 2025 \\[2pt]
+\textbf{Undergraduate Research Awards} \hfill 2024 -- 2025
+
+\end{document}
