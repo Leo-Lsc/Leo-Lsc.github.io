@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { profile } from "../data/profile";
+import { updates } from "../data/content";
 ---
 
 <BaseLayout>
@@ -9,7 +10,10 @@ import { profile } from "../data/profile";
     <h2 class="section-heading">About</h2>
     <div class="prose">
       <p>
-        Hi! I'm Sicheng Lai, a senior undergrad at the Chinese University of Hong Kong, Shenzhen.
+        Hi! I'm Sicheng Lai, an M.Sc. student in Big Data Technology at the
+        <strong>Hong Kong University of Science and Technology (HKUST)</strong>.
+        Previously, I received my B.Eng. in Computer Science and Engineering from
+        <strong>The Chinese University of Hong Kong, Shenzhen (CUHK-Shenzhen)</strong>.
       </p>
       <p>
         I had the pleasure of spending a semester at UC San Diego, where I got to
@@ -26,11 +30,71 @@ import { profile } from "../data/profile";
         on multimodal data contamination detection. We developed <strong>MM-Detect</strong>,
         a systematic framework for detecting data contamination in multimodal LLMs across both text and image modalities.
       </p>
-      <p>
-        🚀 I'm currently seeking industry internship opportunities in LLM pre-training
-        and post-training. If my background aligns with your team, I'd be genuinely
-        happy to connect and chat!
-      </p>
+    </div>
+  </section>
+
+  <!-- Updates -->
+  <section id="updates" class="mb-14">
+    <h2 class="section-heading">Updates</h2>
+    <ul class="divide-y divide-border/60">
+      {updates.map((item) => (
+        <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 py-2.5 first:pt-0 last:pb-0">
+          <time class="w-16 shrink-0 text-[13px] font-medium tabular-nums text-text-secondary">
+            {item.date}
+          </time>
+          <p
+            class="prose text-[14px] leading-relaxed flex-1"
+            set:html={item.html}
+          />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="mb-14">
+    <h2 class="section-heading">Education</h2>
+    <div class="ml-1.5">
+      <div class="experience-card">
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
+          <div>
+            <h3 class="text-[15px] font-semibold text-text-primary">
+              The Hong Kong University of Science and Technology
+            </h3>
+            <p class="text-[13.5px] text-text-secondary">M.Sc. in Big Data Technology</p>
+          </div>
+          <p class="text-xs text-text-secondary tabular-nums shrink-0">Sept. 2026 &ndash; Oct. 2028</p>
+        </div>
+      </div>
+
+      <div class="experience-card">
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mb-1">
+          <div>
+            <h3 class="text-[15px] font-semibold text-text-primary">
+              The Chinese University of Hong Kong, Shenzhen
+            </h3>
+            <p class="text-[13.5px] text-text-secondary">B.Eng. in Computer Science and Engineering</p>
+          </div>
+          <p class="text-xs text-text-secondary tabular-nums shrink-0">Sept. 2022 &ndash; July 2026</p>
+        </div>
+        <ul class="mt-2 space-y-1 list-disc list-outside pl-4 text-[13px] text-text-secondary">
+          <li>Outstanding Graduate, 2026</li>
+          <li>Dean's List, 2022&ndash;2025</li>
+          <li>Undergraduate Research Awards, 2024&ndash;2025</li>
+        </ul>
+      </div>
+
+      <div class="experience-card">
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
+          <div>
+            <h3 class="text-[15px] font-semibold text-text-primary">
+              University of California, San Diego
+            </h3>
+            <p class="text-[13.5px] text-text-secondary">Exchange Student in Computer Science and Engineering</p>
+          </div>
+          <p class="text-xs text-text-secondary tabular-nums shrink-0">Mar. 2025 &ndash; July 2025</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -108,7 +172,7 @@ import { profile } from "../data/profile";
           Both Text and Images Leaked! A Systematic Analysis of Data Contamination in Multimodal LLM
         </h3>
         <p class="text-[13.5px] text-text-secondary mb-1 leading-relaxed">
-          <strong class="text-text-primary font-semibold">Sicheng Lai</strong>†, Dingjie Song†, Mingxuan Wang, Shunian Chen, Lichao Sun, Benyou Wang*
+          <strong class="text-text-primary font-semibold">Sicheng Lai</strong>†, Dingjie Song†, Mingxuan Wang, Shunian Chen, Lichao Sun*, Benyou Wang*
         </p>
         <p class="text-xs text-text-secondary/85 mb-2">† equal contribution &nbsp;·&nbsp; * corresponding author</p>
         <p class="text-[13.5px] font-medium text-text-primary/90 mb-2">
@@ -153,99 +217,6 @@ import { profile } from "../data/profile";
           </a>
         </div>
       </article>
-
-    </div>
-  </section>
-
-  <!-- Experiences -->
-  <section id="experiences" class="mb-14">
-    <h2 class="section-heading">Experiences</h2>
-    <div class="ml-1.5">
-
-      <!-- Education -->
-      <p class="text-[11px] font-semibold uppercase tracking-widest text-text-secondary mb-3.5">Education</p>
-
-      <div>
-        <div class="experience-card">
-          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mb-1">
-            <div>
-              <h3 class="text-[15px] font-semibold text-text-primary">B.Sc. Computer Science and Engineering</h3>
-              <p class="text-[13.5px] text-text-secondary">The Chinese University of Hong Kong, Shenzhen</p>
-            </div>
-            <p class="text-xs text-text-secondary tabular-nums shrink-0">Sept. 2022 &ndash; June 2026</p>
-          </div>
-          <ul class="mt-2 space-y-1 list-disc list-outside pl-4 text-[13.5px] text-text-secondary">
-            <li>Outstanding Graduate (Exceptional achievements and contributions), 2026</li>
-            <li>Dean's List (Outstanding academic merit), 2022&ndash;2025</li>
-            <li>Undergraduate Research Awards (Key research contributions), 2024&ndash;2025</li>
-          </ul>
-        </div>
-
-        <div class="experience-card">
-          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
-            <div>
-              <h3 class="text-[15px] font-semibold text-text-primary">Visiting Student</h3>
-              <p class="text-[13.5px] text-text-secondary">University of California San Diego</p>
-            </div>
-            <p class="text-xs text-text-secondary tabular-nums shrink-0">March 2025 &ndash; July 2025</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Research Experience -->
-      <p class="text-[11px] font-semibold uppercase tracking-widest text-text-secondary mb-3.5 mt-8">Research Experience</p>
-
-      <div>
-        <div class="experience-card">
-          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mb-1">
-            <div>
-              <h3 class="text-[15px] font-semibold text-text-primary">SimulCost: A Cost-Aware Playground</h3>
-              <p class="text-[13.5px] text-text-secondary">UC San Diego &mdash; Supervisor: Prof. Rose Yu</p>
-            </div>
-            <p class="text-xs text-text-secondary tabular-nums shrink-0">April 2025 &ndash; Present</p>
-          </div>
-          <ul class="mt-2 space-y-1 list-disc list-outside pl-4 text-[13.5px] text-text-secondary">
-            <li>Developed SimulCost, a comprehensive benchmarking framework evaluating LLM cost-accuracy trade-off on scientific simulation optimization across 13 physics solvers and 40+ hyperparameter tuning tasks.</li>
-            <li>Engineered a scalable Playground API with caching and pandas DataFrame-based persistence, reducing redundant computations by 50%.</li>
-            <li>Benchmarked LLMs against brute-force (grid search) and Bayesian optimization (Gaussian process) baselines across 6 real-world scenarios, conducting statistical analysis and ablation studies.</li>
-          </ul>
-        </div>
-
-        <div class="experience-card">
-          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mb-1">
-            <div>
-              <h3 class="text-[15px] font-semibold text-text-primary">Data Contamination in Multimodal LLMs</h3>
-              <p class="text-[13.5px] text-text-secondary">CUHK-Shenzhen &mdash; Supervisor: Prof. Benyou Wang</p>
-            </div>
-            <p class="text-xs text-text-secondary tabular-nums shrink-0">June 2024 &ndash; Dec. 2024</p>
-          </div>
-          <ul class="mt-2 space-y-1 list-disc list-outside pl-4 text-[13.5px] text-text-secondary">
-            <li>Pioneered MM-Detect, a systematic multimodal contamination detection framework with two novel methods: Option Order Sensitivity Test and Slot Guessing for Perturbed Caption.</li>
-            <li>Validated by training LLaVA-1.5-7B variants with controlled leakage at early, mid, and late training stages across contamination ratios of 10%, 50%, and 100%.</li>
-            <li>Developed a heuristic method to trace contamination origins, revealing unimodal contamination in base LLMs and cross-modal contamination via training data overlap analysis.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Internships -->
-      <p class="text-[11px] font-semibold uppercase tracking-widest text-text-secondary mb-3.5 mt-8">Internships</p>
-
-      <div>
-        <div class="experience-card">
-          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mb-1">
-            <div>
-              <h3 class="text-[15px] font-semibold text-text-primary">Multimodal Algorithm Engineer</h3>
-              <p class="text-[13.5px] text-text-secondary">Tsinghua Shenzhen International Graduate School, Shenzhen</p>
-            </div>
-            <p class="text-xs text-text-secondary tabular-nums shrink-0">Dec. 2024 &ndash; March 2025</p>
-          </div>
-          <ul class="mt-2 space-y-1 list-disc list-outside pl-4 text-[13.5px] text-text-secondary">
-            <li>Optimized MLLM configurations through systematic experimentation with LLMs (Qwen2.5/Vicuna) and visual encoders (CLIP/MLCD/SigLIP) based on the LLaVA-Next framework.</li>
-            <li>Evaluated model performance using VLMEvalKit and lmms-eval; identified optimal configuration (Qwen2.5 + SigLIP), achieving top 20% ranking on the OpenCompass MLLM Leaderboard.</li>
-            <li>Trained Qwen2.5 + SigLIP on agricultural datasets curated and augmented with data-juicer, achieving expert-level agricultural capabilities while maintaining general-domain performance.</li>
-          </ul>
-        </div>
-      </div>
 
     </div>
   </section>
