@@ -9,7 +9,7 @@
 ## 已确认状态（2026-12-28 实测核验）
 
 * **仓库整合与规范挂载**：已将 `Leo-Lsc.github.io` 迁入 `/Users/leo/Desktop/Resume` 并执行 `agent-kit attach`，已挂载含新增 `profile-audit` 在内的全部本地 Skills（自动写入 `.git/info/exclude`）。
-* **Apple 极简风 & 一线大厂标准双语简历**：
+  * **学位与毕业时间核实**：HKUST 大数据科技确认为 `理学硕士` / `M.Sc.`，起止时间为 **`2026.09 -- 2028.01`**（`Sep. 2026 -- Jan. 2028`）；CUHK-Shenzhen 确认为 `计算机科学与技术 工学学士` / `B.Eng. in Computer Science and Engineering`（`2022.09 -- 2026.07`）。
   * `resume/cv.tex`（`pdflatex` $\rightarrow$ `public/cv.pdf`）与 `resume/cv-zh.tex`（`xelatex` $\rightarrow$ `public/cv-zh.pdf`）。
   * 中文简历顶部姓名已确认为 **`赖思丞`**（不附英文名），全局采用 macOS 原生 **`PingFang SC`（苹方 Regular + Semibold）+ `Helvetica Neue`** 无衬线混排。
   * 双版统一升级为深灰黑墨色 `#1D1D1F` + 次级灰 `#52525B` + `0.5pt` `#D4D4D8` 细分割线 + 克制深蓝外链 `#0055B3`（摒弃原模板高饱和 `blue!70`）；`Publications` 重构为“左对齐标题 + 右对齐顶会标签（`ICML 2026` / `EMNLP 2025 Findings`）+ 突出本人署名的灰阶作者行 + 完整 `arXiv / Code / Dataset / Website` 链接”；底部预留注释态 `Internships` 与 `Technical Skills` 骨架。
