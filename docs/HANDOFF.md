@@ -16,7 +16,7 @@
   * 双版统一深灰黑墨色 `#1D1D1F` + 次级灰 `#52525B` + `0.5pt` `#D4D4D8` 细分割线 + 深蓝外链 `#0055B3`。
 * **全量事实核查与个人主页内容同步**：
   * **合作者与教师状态（联网实测核验）**：`Prof. Yadi Cao`（University of Central Florida 助理教授）、`Dingjie Song`（Lehigh University 在读博士生）、`Prof. Benyou Wang`（`https://wabyking.github.io/`）、`Prof. Tianshi Chen`（CUHK-Shenzhen 全职教授）头衔与外链均有效。
-  * **论文与动态细节**：`SimulCost` 的 `TL;DR` 对应 ICML 2026 终版 `13 physics simulators`；`Updates` 已在顶部同步新增 `2026.06` 入职腾讯（`CSIG: YouTu Lab & ima`）节点，与 `2026.05` ICML 2026、`2025.08` EMNLP 2025 Findings、`2025.06` ICML 2025 DIG-BUGs Oral、`2025.03` UCSD RA 按时间倒序排列。
+  * **论文与动态细节**：`SimulCost` 的 `TL;DR` 对应 ICML 2026 终版 `13 physics simulators`；顶栏保持 `Publications`、正文标题设为 `Selected Publications`，`CV` 卡片精简为无冗余副标题与说明段的 `English (EN)` / `Chinese (ZH)` 双卡；`Updates` 已在顶部同步新增 `2026.06` 入职腾讯（`CSIG: YouTu Lab & ima`）节点，与 `2026.05` ICML 2026、`2025.08` EMNLP 2025 Findings、`2025.06` ICML 2025 DIG-BUGs Oral、`2025.03` UCSD RA 按时间倒序排列。
 * **自动化审查与多视口验收（`profile-audit`）**：2026-12-29 实测 `audit_profile.py --build` **PASS**，并完成本地预览服务 `1280×900`（明/暗双主题）、`768×900`、`375×812` 三档视口真机校验（0 控制台报错，`/cv.pdf` 与 `/cv-zh.pdf` 均 `HTTP 200`）。
 
 ## 有效边界与约定
@@ -26,7 +26,7 @@
 
 ## 待办事项
 
-1. **推送上线**：本地 commit 已就绪，执行 `git push` 即可发布至 `https://sichenglai.com`。
+1. **常规维护**：后续有新论文接收、科研或工作履历变更时，按 `resume/AGENTS.md` 与 `profile-audit` 闭环同步更新双语简历与站点动态。
 
 ## 关键入口
 

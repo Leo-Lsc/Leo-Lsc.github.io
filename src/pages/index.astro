@@ -100,7 +100,7 @@ import { updates } from "../data/content";
 
   <!-- Publications -->
   <section id="publications" class="mb-14">
-    <h2 class="section-heading">Publications</h2>
+    <h2 class="section-heading">Selected Publications</h2>
     <div class="flex flex-col gap-3.5">
 
       <!-- SimulCost -->
@@ -251,23 +251,15 @@ import { updates } from "../data/content";
   <!-- CV (Bilingual: English & Chinese) -->
   <section id="cv" class="mb-14">
     <h2 class="section-heading">CV</h2>
-    <div class="prose mb-5">
-      <p>
-        My curriculum vitae is available in both English and Chinese. You can preview either version in your browser or download a copy.
-      </p>
-    </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
       <!-- English CV -->
-      <div class="flex flex-col justify-between gap-4 rounded-xl border border-border bg-surface p-5
+      <div class="flex flex-col justify-between gap-3.5 rounded-xl border border-border bg-surface p-4
                   hover:border-border-strong transition-colors duration-150">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h3 class="text-[15px] font-semibold tracking-tight text-text-primary">
-              English CV
-            </h3>
-            <p class="text-xs text-text-secondary mt-0.5">PDF · English Version</p>
-          </div>
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="text-[15px] font-semibold tracking-tight text-text-primary">
+            English
+          </h3>
           <span class="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-md bg-bg-secondary text-text-secondary border border-border">
             EN
           </span>
@@ -278,6 +270,7 @@ import { updates } from "../data/content";
             href={profile.cvEnPath}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="View English CV"
             class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium
                    rounded-lg bg-accent text-white hover:bg-accent-hover
                    transition-colors duration-150"
@@ -285,11 +278,12 @@ import { updates } from "../data/content";
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M7 17L17 7M17 7H8M17 7v9" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
-            View PDF
+            View
           </a>
           <a
             href={profile.cvEnPath}
             download="Sicheng_Lai_CV_EN.pdf"
+            aria-label="Download English CV"
             class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium
                    rounded-lg border border-border bg-bg-secondary/60 text-text-primary
                    hover:border-border-strong hover:bg-bg-secondary
@@ -306,15 +300,12 @@ import { updates } from "../data/content";
       </div>
 
       <!-- Chinese CV -->
-      <div class="flex flex-col justify-between gap-4 rounded-xl border border-border bg-surface p-5
+      <div class="flex flex-col justify-between gap-3.5 rounded-xl border border-border bg-surface p-4
                   hover:border-border-strong transition-colors duration-150">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h3 class="text-[15px] font-semibold tracking-tight text-text-primary">
-              Chinese CV · 中文简历
-            </h3>
-            <p class="text-xs text-text-secondary mt-0.5">PDF · 简体中文版</p>
-          </div>
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="text-[15px] font-semibold tracking-tight text-text-primary">
+            Chinese
+          </h3>
           <span class="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-md bg-bg-secondary text-text-secondary border border-border">
             ZH
           </span>
@@ -325,6 +316,7 @@ import { updates } from "../data/content";
             href={profile.cvZhPath}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="View Chinese CV"
             class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium
                    rounded-lg bg-accent text-white hover:bg-accent-hover
                    transition-colors duration-150"
@@ -332,11 +324,12 @@ import { updates } from "../data/content";
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M7 17L17 7M17 7H8M17 7v9" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
-            View PDF
+            View
           </a>
           <a
             href={profile.cvZhPath}
             download="Sicheng_Lai_CV_ZH.pdf"
+            aria-label="Download Chinese CV"
             class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium
                    rounded-lg border border-border bg-bg-secondary/60 text-text-primary
                    hover:border-border-strong hover:bg-bg-secondary
