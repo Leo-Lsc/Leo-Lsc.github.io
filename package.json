@@ -13,7 +13,7 @@
     "type": "git",
     "url": "git+https://github.com/Leo-Lsc/Leo-Lsc.github.io.git"
   },
-  "license": "ISC",
+  "license": "Apache-2.0",
   "bugs": {
     "url": "https://github.com/Leo-Lsc/Leo-Lsc.github.io/issues"
   },
