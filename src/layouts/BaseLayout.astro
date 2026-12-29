@@ -74,6 +74,14 @@ const ogImageUrl = new URL(profile.avatarPath, Astro.site ?? "https://sichenglai
     </script>
   </head>
   <body class="min-h-screen bg-bg text-text-primary font-sans">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]
+             focus:rounded-lg focus:bg-surface focus:px-3.5 focus:py-2 focus:text-xs
+             focus:font-medium focus:text-text-primary focus:border focus:border-border-strong"
+    >
+      Skip to main content
+    </a>
     <TopNav />
 
     <div class="mx-auto max-w-5xl px-5 lg:px-8">
@@ -84,7 +92,7 @@ const ogImageUrl = new URL(profile.avatarPath, Astro.site ?? "https://sichenglai
         </div>
 
         <!-- Main content -->
-        <main class="py-8 lg:py-10 min-w-0">
+        <main id="main-content" class="py-8 lg:py-10 min-w-0">
           <slot />
         </main>
       </div>

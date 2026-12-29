@@ -160,6 +160,8 @@ import ThemeToggle from "./ThemeToggle.astro";
 
     let activeId = "";
     let ticking = false;
+    let manualTargetId = "";
+    let manualLockUntil = 0;
 
     function setActiveSection(id: string) {
       if (!id || id === activeId) return;
@@ -178,20 +180,25 @@ import ThemeToggle from "./ThemeToggle.astro";
     }
 
     function computeActiveSection() {
+      if (manualTargetId && performance.now() < manualLockUntil) {
+        setActiveSection(manualTargetId);
+        return;
+      }
+      manualTargetId = "";
+
       const scrollY = window.scrollY;
       const viewportHeight = window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
 
-      // At very bottom of document, activate the last visible section near bottom
-      if (scrollY + viewportHeight >= docHeight - 24) {
-        const triggerBottom = scrollY + viewportHeight * 0.72;
-        let candidate = sections[sections.length - 1].id;
-        for (const sec of sections) {
-          if (sec.offsetTop <= triggerBottom) {
-            candidate = sec.id;
-          }
+      // At the bottom of the document, activate the final section unless a hash near bottom was explicitly targeted
+      if (scrollY + viewportHeight >= docHeight - 16) {
+        const hashId = window.location.hash.slice(1);
+        const hashSec = hashId ? sections.find((s) => s.id === hashId) : undefined;
+        if (hashSec && hashSec.offsetTop >= scrollY - 88) {
+          setActiveSection(hashSec.id);
+        } else {
+          setActiveSection(sections[sections.length - 1].id);
         }
-        setActiveSection(candidate);
         return;
       }
 
@@ -212,25 +219,28 @@ import ThemeToggle from "./ThemeToggle.astro";
         "click",
         () => {
           const targetId = link.dataset.section;
-          if (targetId) setActiveSection(targetId);
+          if (targetId) {
+            manualTargetId = targetId;
+            manualLockUntil = performance.now() + 750;
+            setActiveSection(targetId);
+          }
         },
         { signal }
       );
     });
 
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(() => {
-            computeActiveSection();
-            ticking = false;
-          });
-        }
-      },
-      { passive: true, signal }
-    );
+    const onViewportChange = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          computeActiveSection();
+          ticking = false;
+        });
+      }
+    };
+
+    window.addEventListener("scroll", onViewportChange, { passive: true, signal });
+    window.addEventListener("resize", onViewportChange, { passive: true, signal });
 
     computeActiveSection();
   }
