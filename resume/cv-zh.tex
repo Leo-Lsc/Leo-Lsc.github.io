@@ -7,7 +7,7 @@
 
 \documentclass[a4paper,11pt]{article}
 
-\usepackage[UTF8, scheme=plain]{ctex}
+\usepackage[UTF8, scheme=plain, fontset=none, punct=kaiming]{ctex}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
 \usepackage[dvipsnames]{xcolor}
@@ -18,8 +18,24 @@
 \usepackage{graphicx}
 \usepackage{fontspec}
 
-% 西文采用 Apple 系统 Helvetica Neue，中文全局切换至 ctex 无衬线（macOS 原生 PingFang SC Regular + Semibold）
-\setsansfont{Helvetica Neue}
+% 显式按 PostScript 名称绑定国标简体 PingFang SC（Regular + Semibold）与简体语言特性
+% 西文采用 Helvetica Neue（Scale=0.95 与汉字字面视觉等高，Medium 配苹方 Semibold 字重均衡）
+\setsansfont{Helvetica Neue}[
+  Scale=0.95,
+  BoldFont=HelveticaNeue-Medium,
+  ItalicFont=HelveticaNeue-Italic,
+  BoldItalicFont=HelveticaNeue-MediumItalic
+]
+\setCJKmainfont{PingFangSC-Regular}[
+  BoldFont=PingFangSC-Semibold,
+  Script=CJK,
+  Language=Chinese Simplified
+]
+\setCJKsansfont{PingFangSC-Regular}[
+  BoldFont=PingFangSC-Semibold,
+  Script=CJK,
+  Language=Chinese Simplified
+]
 \renewcommand{\familydefault}{\sfdefault}
 
 %----------APPLE-MINIMALIST COLOR PALETTE----------
@@ -37,9 +53,10 @@
 \urlstyle{same}
 
 \raggedbottom
-\raggedright
 \setlength{\tabcolsep}{0in}
-\linespread{1.12}
+\setlength{\parindent}{0pt}
+\emergencystretch=1.5em
+\linespread{1.11}
 \color{ink}
 
 %----------SECTION FORMATTING----------
@@ -134,17 +151,19 @@
 \resumeSubHeadingListEnd
 
 %-----------INTERNSHIPS-----------
-% 填入新实习经历时取消下方注释即可：
-% \section{实习经历}
-% \resumeSubHeadingListStart
-%   \resumeSubheading
-%     {公司名称}{2026.XX -- 2026.XX}
-%     {岗位名称 $\cdot$ 部门/团队名称}{深圳}
-%     \resumeItemListStart
-%       \resumeItem{围绕 [核心业务场景]，设计并实现基于 [模型/框架英文名，如 Qwen2.5 / vLLM] 的技术方案，解决 [关键痛点]。}
-%       \resumeItem{构建 [数据清洗/训练微调/推理加速] 链路，在 [评测集或线上指标] 上将准确率从 XX\% 提升至 XX\% (或降低延迟 XX\%)。}
-%     \resumeItemListEnd
-% \resumeSubHeadingListEnd
+\section{实习经历}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {腾讯}{2026.06 -- 2026.12}
+    {算法研究员\enspace$\cdot$\enspace CSIG: 优图实验室 \& ima}{深圳}
+    \resumeItemListStart
+      \resumeItem{\textbf{数据管线 CDE：}\hspace{0.15em}结合球面聚类（DP-vMF-Means）与不确定性（NLL）采样筛选训练语料，融合样本新颖度与覆盖度构建无标签数据的主动标注排序机制；在 \textbf{128 卡 H20} 上削减 \textbf{50\%} 数据、缩短 \textbf{54\%} 训练耗时（24h $\rightarrow$ 11h），保留 \textbf{99.3\%} 全基准性能支撑 \textbf{4.0.1} 上线；迁移至 Qwen-3.5-0.8B 在减半算力（-51.4\%）下全基准综合性能反超 \textbf{+0.70~pp}。}
+      \resumeItem{\textbf{标注体系重构：}\hspace{0.15em}针对历史版面语料的标注歧义与规则冲突，重新制定统一的版面标注规范，搭建多模态 Agent 自动化审查管线完成存量数据回刷；仅用约 \textbf{80k} 样本在 \textbf{64 卡 H20} 上微调单模型，在无需 \textbf{ensemble} 下全面超越百万级数据训练的 4.0.1 基线——7 大版面测试集平均 F1 由 88.62\% 升至 \textbf{91.25\%（+2.63~pp）}，并同步推高未改标的其余子任务上限，图文群组关系 F1 提升 \textbf{+5.52~pp} 至 \textbf{94.81\%}（标题层级识别 F1 达 \textbf{96.55\%}、解析场景分类准确率达 \textbf{99.33\%}）。}
+      \resumeItem{\textbf{GRPO：}\hspace{0.15em}针对整页序列奖励难以精准归因至单框的问题，结合截断重要性采样（CISPO）设计\textbf{组内相对框级信用分配（GBCA）}，细化为框级与类别词元级优势；在 SFT 基线上将版面全类别 Macro-F1 推至 \textbf{85.89\%}（+1.77~pp，较 4.0.1 累计 \textbf{+7.09~pp}），其中长尾印章类 F1 提升 \textbf{+14.87~pp}，化学结构式、代码块与逻辑/数据图表分别提升 \textbf{+2.64~pp}、\textbf{+1.87~pp} 与 \textbf{+1.20$\sim$1.71~pp}。}
+      \resumeItem{\textbf{4.1.0 上线与解析优化：}\hspace{0.15em}随 \textbf{4.1.0} 上线，\textbf{端到端（版面+识别）}四大核心指标较 4.0.1 全面提升——阅读顺序 LCS 达 \textbf{94.85\%（+0.31~pp）}、表格 TEDS 达 \textbf{93.04\%（+0.40~pp）}、公式 CDM 达 \textbf{93.72\%（+0.94~pp）}、标题层级 F1 达 \textbf{80.23\%（+0.31~pp）}；于推理引擎实现框级 PDF 文本层融合与高分辨率长图切分，可用页复用 83.5\% 文字框降延迟，公式与化学结构式漏判由 5.0\% 降至 \textbf{0\%}，报纸版面 F1 由 57.0\% 升至 \textbf{78.6\%}。}
+      \resumeItem{\textbf{解析路由 RSI：}\hspace{0.15em}面向轻量工程解析（120ms/页）与深度模型解析（1400ms/页）的在线分流，基于 0.8B 视觉模型与约束解码构建多标签路由分类器，设计涵盖错因归类、反事实成对合成、双模型盲审与权重平均（Model Soup）的自演化迭代闭环；经 20 余轮演进于 2.9k 页评测集达 \textbf{99.17\%} 精确匹配率（版面路由 \textbf{+1.89~pp}、图表识别 \textbf{+1.49~pp}）且线上端到端零回退。}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
 
 %-----------HONORS-----------
 \section{荣誉奖项}

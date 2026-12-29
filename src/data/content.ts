@@ -19,6 +19,10 @@ export interface UpdateItem {
 // Add new milestones (e.g., internship onboarding month, paper acceptances) at the top.
 export const updates: UpdateItem[] = [
   {
+    date: "2026.06",
+    html: `Joined <strong>Tencent</strong> (CSIG: YouTu Lab &amp; ima) as an algorithm research intern.`,
+  },
+  {
     date: "2026.05",
     html: `<a href="https://icml.cc/virtual/2026/poster/60755" target="_blank" rel="noopener noreferrer">SimulCost</a> was accepted to <strong>ICML 2026</strong>.`,
   },
