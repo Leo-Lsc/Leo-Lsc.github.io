@@ -81,7 +81,7 @@
 \newcommand{\pubEntry}[4]{
   \vspace{-1pt}\item
     \begin{tabularx}{1.0\textwidth}{@{}>{\raggedright\arraybackslash}X @{\hspace{1.5em}} r@{}}
-      \textbf{\color{ink}#1} & {\small\textbf{\color{ink}#2}}
+      \textbf{\color{ink}#1} & {\small\textbf{\color{ink}\begin{tabular}[t]{@{}r@{}}#2\end{tabular}}}
     \end{tabularx}\par\vspace{1.5pt}
     {\small\color{muted}#3}\par\vspace{2pt}
     {\footnotesize #4}\vspace{4pt}
@@ -138,16 +138,16 @@
 
 \resumeSubHeadingListStart
   \pubEntry
-    {SimulCost: A Cost-Aware Benchmark for Automating Physics Simulations with LLMs}
+    {SimulCost: A Cost-Aware Benchmark and Toolkit for Automating Physics Simulations with LLMs}
     {ICML 2026}
     {Yadi Cao\textsuperscript{\textdagger}, \underline{\textbf{\color{ink}Sicheng Lai}}\textsuperscript{\textdagger}, Jiahe Huang\textsuperscript{\textdagger}, Yang Zhang\textsuperscript{\textdagger}, Zach Lawrence\textsuperscript{\textdagger}, Rohan Bhakta\textsuperscript{\textdagger}, Izzy F. Thomas\textsuperscript{\textdagger}, Mingyun Cao\textsuperscript{\textdagger}, Chung-Hao Tsai, Zihao Zhou, Yidong Zhao, Hao Liu, Alessandro Marinoni, Alexey Arefiev, and Rose Yu\textsuperscript{*}}
     {\href{https://icml.cc/virtual/2026/poster/60755}{\color{linkcolor}ICML Poster} \sep \href{https://arxiv.org/abs/2603.20253}{\color{linkcolor}arXiv} \sep \href{https://github.com/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Code} \sep \href{https://huggingface.co/datasets/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Dataset} \sep \href{https://sichenglai.com/SimulCost-Website/}{\color{linkcolor}Project Website}}
 
   \pubEntry
     {Both Text and Images Leaked! A Systematic Analysis of Data Contamination in Multimodal LLM}
-    {EMNLP 2025 Findings}
+    {ICML 2025 DIG-BUGs Workshop (Oral) \& \\ EMNLP 2025 Findings}
     {\underline{\textbf{\color{ink}Sicheng Lai}}\textsuperscript{\textdagger}, Dingjie Song\textsuperscript{\textdagger}, Mingxuan Wang, Shunian Chen, Lichao Sun\textsuperscript{*}, and Benyou Wang\textsuperscript{*}}
-    {{\color{ink}\textbf{ICML 2025 DIG-BUGs Workshop (Oral)}} \sep \href{https://aclanthology.org/2025.findings-emnlp.556/}{\color{linkcolor}ACL Anthology} \sep \href{https://arxiv.org/abs/2411.03823}{\color{linkcolor}arXiv} \sep \href{https://github.com/MLLM-Data-Contamination/MM-Detect}{\color{linkcolor}Code} \sep \href{https://icml.cc/virtual/2025/51035}{\color{linkcolor}Oral Talk}}
+    {\href{https://aclanthology.org/2025.findings-emnlp.556/}{\color{linkcolor}ACL Anthology} \sep \href{https://arxiv.org/abs/2411.03823}{\color{linkcolor}arXiv} \sep \href{https://github.com/MLLM-Data-Contamination/MM-Detect}{\color{linkcolor}Code} \sep \href{https://icml.cc/virtual/2025/51035}{\color{linkcolor}Oral Talk}}
 \resumeSubHeadingListEnd
 
 %-----------INTERNSHIPS-----------
@@ -157,7 +157,7 @@
     {腾讯}{2026.06 -- 2026.12}
     {算法研究员\enspace$\cdot$\enspace CSIG: 优图实验室 \& ima}{深圳}
     \resumeItemListStart
-      \resumeItem{\textbf{数据管线 CDE：}\hspace{0.15em}结合球面聚类（DP-vMF-Means）与不确定性（NLL）采样筛选训练语料，融合样本新颖度与覆盖度构建无标签数据的主动标注排序机制；在 \textbf{128 卡 H20} 上削减 \textbf{50\%} 数据、缩短 \textbf{54\%} 训练耗时（24h $\rightarrow$ 11h），保留 \textbf{99.3\%} 全基准性能支撑 \textbf{4.0.1} 上线；迁移至 Qwen-3.5-0.8B 在减半算力（-51.4\%）下全基准综合性能反超 \textbf{+0.70~pp}。}
+      \resumeItem{\textbf{数据管线 CDE：}\hspace{0.15em}结合球面聚类（DP-vMF-Means）与不确定性（NLL）采样筛选训练语料，融合样本新颖度与覆盖度构建无标签数据的主动标注排序机制；在 \textbf{128 卡 H20} 上削减 \textbf{50\%} 数据、缩短 \textbf{54\%} 训练耗时（24h $\rightarrow$ 11h），保留 \textbf{99.3\%} 全基准性能支撑 \textbf{4.0.1} 上线；迁移至 Qwen-3.5-0.8B 在减半算力（$-$51.4\%）下全基准综合性能反超 \textbf{+0.70~pp}。}
       \resumeItem{\textbf{标注体系重构：}\hspace{0.15em}针对历史版面语料的标注歧义与规则冲突，重新制定统一的版面标注规范，搭建多模态 Agent 自动化审查管线完成存量数据回刷；仅用约 \textbf{80k} 样本在 \textbf{64 卡 H20} 上微调单模型，在无需 \textbf{ensemble} 下全面超越百万级数据训练的 4.0.1 基线——7 大版面测试集平均 F1 由 88.62\% 升至 \textbf{91.25\%（+2.63~pp）}，并同步推高未改标的其余子任务上限，图文群组关系 F1 提升 \textbf{+5.52~pp} 至 \textbf{94.81\%}（标题层级识别 F1 达 \textbf{96.55\%}、解析场景分类准确率达 \textbf{99.33\%}）。}
       \resumeItem{\textbf{GRPO：}\hspace{0.15em}针对整页序列奖励难以精准归因至单框的问题，结合截断重要性采样（CISPO）设计\textbf{组内相对框级信用分配（GBCA）}，细化为框级与类别词元级优势；在 SFT 基线上将版面全类别 Macro-F1 推至 \textbf{85.89\%}（+1.77~pp，较 4.0.1 累计 \textbf{+7.09~pp}），其中长尾印章类 F1 提升 \textbf{+14.87~pp}，化学结构式、代码块与逻辑/数据图表分别提升 \textbf{+2.64~pp}、\textbf{+1.87~pp} 与 \textbf{+1.20$\sim$1.71~pp}。}
       \resumeItem{\textbf{4.1.0 上线与解析优化：}\hspace{0.15em}随 \textbf{4.1.0} 上线，\textbf{端到端（版面+识别）}四大核心指标较 4.0.1 全面提升——阅读顺序 LCS 达 \textbf{94.85\%（+0.31~pp）}、表格 TEDS 达 \textbf{93.04\%（+0.40~pp）}、公式 CDM 达 \textbf{93.72\%（+0.94~pp）}、标题层级 F1 达 \textbf{80.23\%（+0.31~pp）}；于推理引擎实现框级 PDF 文本层融合与高分辨率长图切分，可用页复用 83.5\% 文字框降延迟，公式与化学结构式漏判由 5.0\% 降至 \textbf{0\%}，报纸版面 F1 由 57.0\% 升至 \textbf{78.6\%}。}

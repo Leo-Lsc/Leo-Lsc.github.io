@@ -4,32 +4,38 @@
 
 ## 当前目标
 
-在单一仓库 `/Users/leo/Desktop/Resume`（远端：`https://github.com/Leo-Lsc/Leo-Lsc.github.io.git`，线上域名：`https://sichenglai.com`）统一维护中英文 LaTeX 简历与个人主页，保持事实准确、排版达 Apple / 一线科技大厂水准，并通过自动化审查脚本持续护航。
+以单一仓库 `/Users/leo/Desktop/Resume`（远端：`https://github.com/Leo-Lsc/Leo-Lsc.github.io.git`，线上域名：`https://sichenglai.com`）为唯一权威事实源，持续维护中英文 LaTeX 简历、个人网站以及 Google Scholar 与 LinkedIn 四端同步，通过 `profile-audit` 自动化构建巡检与多视口验收保障长期一致性。
 
 ## 已确认状态（2026-12-29 实测核验）
 
-* **仓库整合与规范挂载**：已将 `Leo-Lsc.github.io` 迁入 `/Users/leo/Desktop/Resume` 并执行 `agent-kit attach`，已挂载含 `profile-audit` 在内的全部本地 Skills（自动写入 `.git/info/exclude`）。
-* **Apple 极简风 & 一线大厂标准双语简历**：
-  * **学位与毕业时间核实**：HKUST 大数据科技确认为 `理学硕士` / `M.Sc.`，起止时间为 **`2026.09 -- 2028.01`**（`Sep. 2026 -- Jan. 2028`）；CUHK-Shenzhen 确认为 `计算机科学与技术 工学学士` / `B.Eng. in Computer Science and Engineering`（`2022.09 -- 2026.07`）。
-  * **腾讯实习经历正式合入（2026.06 -- 2026.12）**：已在 `resume/cv-zh.tex` 与 `resume/cv.tex` 正式补充腾讯 `CSIG: 优图实验室 & ima` 算法研究员实习经历（极简前缀：`数据管线 CDE`、`标注体系重构`、`GRPO`、`4.1.0 上线与解析优化`、`解析路由 RSI`）；双版编译输出 `public/cv-zh.pdf` 与 `public/cv.pdf` 均严格保持 **1 页**、零排版警告。
-  * **中文排版升级与专属规范沉淀**：`resume/cv-zh.tex` 显式按 PostScript 名称绑定国标简体 **`PingFangSC-Regular` + `PingFangSC-Semibold`**（开启简体语言特性，杜绝回退香港异体字形 `PingFang HK`），西文配 `Helvetica Neue`（`Scale=0.95`，粗体配 `HelveticaNeue-Medium`），正文移除全局 `\raggedright` 实现**两端对齐（Justified）**与开明式标点挤压（`punct=kaiming`）；双语简历写作与排版规范已沉淀至 `resume/AGENTS.md`。
-  * 双版统一深灰黑墨色 `#1D1D1F` + 次级灰 `#52525B` + `0.5pt` `#D4D4D8` 细分割线 + 深蓝外链 `#0055B3`。
-* **全量事实核查与个人主页内容同步**：
-  * **合作者与教师状态（联网实测核验）**：`Prof. Yadi Cao`（University of Central Florida 助理教授）、`Dingjie Song`（Lehigh University 在读博士生）、`Prof. Benyou Wang`（`https://wabyking.github.io/`）、`Prof. Tianshi Chen`（CUHK-Shenzhen 全职教授）头衔与外链均有效。
-  * **论文与动态细节**：`SimulCost` 的 `TL;DR` 对应 ICML 2026 终版 `13 physics simulators`；顶栏保持 `Publications`、正文标题设为 `Selected Publications`，`CV` 卡片精简为无冗余副标题与说明段的 `English (EN)` / `Chinese (ZH)` 双卡；`Updates` 已在顶部同步新增 `2026.06` 入职腾讯（`CSIG: YouTu Lab & ima`）节点，与 `2026.05` ICML 2026、`2025.08` EMNLP 2025 Findings、`2025.06` ICML 2025 DIG-BUGs Oral、`2025.03` UCSD RA 按时间倒序排列。
-* **自动化审查与多视口验收（`profile-audit`）**：2026-12-29 实测 `audit_profile.py --build` **PASS**，并完成本地预览服务 `1280×900`（明/暗双主题）、`768×900`、`375×812` 三档视口真机校验（0 控制台报错，`/cv.pdf` 与 `/cv-zh.pdf` 均 `HTTP 200`）。
+* **双语 LaTeX 简历精修与论文双行右对齐排版**：
+  * `resume/cv.tex`、`resume/cv-zh.tex` 与 `src/pages/index.astro` 中 `SimulCost` 标题已统一更新为 ICML 2026 PMLR 终版：`SimulCost: A Cost-Aware Benchmark and Toolkit for Automating Physics Simulations with LLMs`。
+  * 第二篇论文《Both Text and Images Leaked!》在双语简历中统一将两项会议置于右侧双行顶对齐（第一行 `ICML 2025 DIG-BUGs Workshop (Oral) &`，第二行 `EMNLP 2025 Findings`），底部链接行保持纯粹的蓝色超链接，与首篇论文视觉完全对称；同步精修了全篇英文动词句式、子任务指代与数学减号（`$-$51.4\%`）。
+  * 实测编译输出 `public/cv.pdf`（Letter，`pdflatex`）与 `public/cv-zh.pdf`（A4，`xelatex`，国标简体 `PingFangSC-Regular/Semibold` + `Helvetica Neue` 两端对齐）均严格维持 **1 页**（约 96% 填充度）、**零 LaTeX `Overfull/Underfull \hbox` 警告**。
+* **个人主页社交入口、`About` 导师外链与 OpenGraph 升级**：
+  * `src/data/profile.ts` 已新增规范化 `linkedinUrl: "https://www.linkedin.com/in/sicheng-lai/"`。
+  * `src/components/Sidebar.astro` 已重构为姓名正下方单行水平极简 4 图标栏（`Google Scholar` · `GitHub` · `LinkedIn` · `Email`，`32×32` `w-8 h-8 rounded-lg` 轻悬停按钮 + `16×16` 单色 `currentColor` SVG，配齐 `aria-label`、`title` 与 `rel="noopener noreferrer"`）。
+  * `src/pages/index.astro` 的 `About` 已合入腾讯 `CSIG: YouTu Lab & ima` 多模态大模型后训练实习段落，并为导师 `Dr. Peng Peng` 挂载 OpenReview 主页（`https://openreview.net/profile?id=~Peng_Peng4`）；`src/layouts/BaseLayout.astro` 已补齐 `og:image` 与 `twitter:image` 元标签。
+* **Google Scholar（`user=41jUaQ0AAAAJ`）在线同步完成**：
+  * 头像已重传（`citpid=3`，`256×256`）；`Affiliation` 更新为 `M.Sc. Student, The Hong Kong University of Science and Technology`；`slaiag@connect.ust.hk` 邮箱已验证生效（显示 `在 connect.ust.hk 的电子邮件经过验证`）；`Homepage` 为 `https://sichenglai.com/`；`Areas of interest` 精简为三项宏观核心方向：`Multimodal LLM`、`Reinforcement Learning`、`AI for Science`。
+  * 两篇论文正式大小写标题、发表年份（`2026` / `2025`）、规范会议名称已对齐，作者名手敲 `*` 已清除，5 位核心合作者正常关联。
+* **LinkedIn（`https://www.linkedin.com/in/sicheng-lai/`）全模块焕新完成**：
+  * 公开 URL slug 已精简为 `sicheng-lai`（无副语言页）；`Headline` 精简为 `M.Sc. @ HKUST | B.Eng. @ CUHK-Shenzhen`；`About` 已同步导师与最新履历；`Featured` 3 张精选卡片（含 `Personal Website` 与 `SimulCost` 自定义高清缩略图）均正常渲染无缺图；`Experience`（腾讯实习 + 4 段已封口历史科研/助教经历）、`Education`（HKUST + CUHK-Shenzhen 附荣誉 + UCSD 交换）、`Publications`、`Honors & Awards` 与 8 项宏观 `Skills` 已全量对齐。
+* **`profile-audit` 技能与脚本升级及全量验收**：
+  * `/Users/leo/Desktop/Skills/skills/profile-audit` 已纳入社交链接格式校验、`linkedin.com` / `scholar.google.com` / `openreview.net` 反爬分级 `WARN`、Google Scholar & LinkedIn 跨端审查同步规程及共同一作顺位豁免约定；实测 `audit_profile.py --build` **PASS**。
 
 ## 有效边界与约定
 
-* 修改双语简历前先阅读 `resume/AGENTS.md`；每次更新简历或网站内容后，运行 `python3 .agents/skills/profile-audit/scripts/audit_profile.py --build` 执行全量自检。
+* 修改双语简历前先阅读 `resume/AGENTS.md`；每次更新简历或网站内容后，运行 `python3 .agents/skills/profile-audit/scripts/audit_profile.py --build` 执行全量自检；调用 `/profile-audit` 时按技能规程执行本地 + 外部双端四端巡检。
+* **共同一作顺位跨端豁免约定**（已固化入 `resume/AGENTS.md` 与 `profile-audit/SKILL.md`）：《Both Text and Images Leaked!》（EMNLP 2025 Findings）在 **Google Scholar 与 LinkedIn** 保持官方出版印刷顺位（`Dingjie Song, Sicheng Lai, ...`）；在**本地双语简历与个人主页**保留本人置前并标 `†`（`Sicheng Lai†, Dingjie Song†, ...`），审查不视为冲突。
 * 新增科研/实习节点时，在 `src/data/content.ts` 的 `updates` 数组顶部追加 `{ date: "YYYY.MM", html: "..." }`（仅填实习入职年月，不填离职年月与常规学位节点）。
 
 ## 待办事项
 
-1. **常规维护**：后续有新论文接收、科研或工作履历变更时，按 `resume/AGENTS.md` 与 `profile-audit` 闭环同步更新双语简历与站点动态。
+* 暂无未结项待办（下次新增论文、科研或职业节点时调用 `/profile-audit` 即可触发四端例行核查）。
 
 ## 关键入口
 
 * 简历源码与写作规范：`resume/cv.tex`、`resume/cv-zh.tex`、`resume/AGENTS.md`（构建：`npm run build:cv`）
 * 自动化全量自检：`python3 .agents/skills/profile-audit/scripts/audit_profile.py --build`
-* 网站数据与页面：`src/data/content.ts`、`src/data/profile.ts`、`src/pages/index.astro`
+* 网站数据与页面：`src/data/profile.ts`、`src/components/Sidebar.astro`、`src/data/content.ts`、`src/pages/index.astro`

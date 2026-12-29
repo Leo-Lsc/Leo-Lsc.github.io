@@ -61,7 +61,7 @@
 \newcommand{\pubEntry}[4]{
   \vspace{-1pt}\item
     \begin{tabularx}{1.0\textwidth}{@{}>{\raggedright\arraybackslash}X @{\hspace{1.5em}} r@{}}
-      \textbf{\color{ink}#1} & {\small\textbf{\color{ink}#2}}
+      \textbf{\color{ink}#1} & {\small\textbf{\color{ink}\begin{tabular}[t]{@{}r@{}}#2\end{tabular}}}
     \end{tabularx}\par\vspace{1.5pt}
     {\small\color{muted}#3}\par\vspace{2pt}
     {\footnotesize #4}\vspace{3pt}
@@ -118,16 +118,16 @@
 
 \resumeSubHeadingListStart
   \pubEntry
-    {SimulCost: A Cost-Aware Benchmark for Automating Physics Simulations with LLMs}
+    {SimulCost: A Cost-Aware Benchmark and Toolkit for Automating Physics Simulations with LLMs}
     {ICML 2026}
     {Yadi Cao\textsuperscript{\textdagger}, \underline{\textbf{\color{ink}Sicheng Lai}}\textsuperscript{\textdagger}, Jiahe Huang\textsuperscript{\textdagger}, Yang Zhang\textsuperscript{\textdagger}, Zach Lawrence\textsuperscript{\textdagger}, Rohan Bhakta\textsuperscript{\textdagger}, Izzy F. Thomas\textsuperscript{\textdagger}, Mingyun Cao\textsuperscript{\textdagger}, Chung-Hao Tsai, Zihao Zhou, Yidong Zhao, Hao Liu, Alessandro Marinoni, Alexey Arefiev, and Rose Yu\textsuperscript{*}}
     {\href{https://icml.cc/virtual/2026/poster/60755}{\color{linkcolor}ICML Poster} \sep \href{https://arxiv.org/abs/2603.20253}{\color{linkcolor}arXiv} \sep \href{https://github.com/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Code} \sep \href{https://huggingface.co/datasets/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Dataset} \sep \href{https://sichenglai.com/SimulCost-Website/}{\color{linkcolor}Project Website}}
 
   \pubEntry
     {Both Text and Images Leaked! A Systematic Analysis of Data Contamination in Multimodal LLM}
-    {EMNLP 2025 Findings}
+    {ICML 2025 DIG-BUGs Workshop (Oral) \& \\ EMNLP 2025 Findings}
     {\underline{\textbf{\color{ink}Sicheng Lai}}\textsuperscript{\textdagger}, Dingjie Song\textsuperscript{\textdagger}, Mingxuan Wang, Shunian Chen, Lichao Sun\textsuperscript{*}, and Benyou Wang\textsuperscript{*}}
-    {{\color{ink}\textbf{ICML 2025 DIG-BUGs Workshop (Oral)}} \sep \href{https://aclanthology.org/2025.findings-emnlp.556/}{\color{linkcolor}ACL Anthology} \sep \href{https://arxiv.org/abs/2411.03823}{\color{linkcolor}arXiv} \sep \href{https://github.com/MLLM-Data-Contamination/MM-Detect}{\color{linkcolor}Code} \sep \href{https://icml.cc/virtual/2025/51035}{\color{linkcolor}Oral Talk}}
+    {\href{https://aclanthology.org/2025.findings-emnlp.556/}{\color{linkcolor}ACL Anthology} \sep \href{https://arxiv.org/abs/2411.03823}{\color{linkcolor}arXiv} \sep \href{https://github.com/MLLM-Data-Contamination/MM-Detect}{\color{linkcolor}Code} \sep \href{https://icml.cc/virtual/2025/51035}{\color{linkcolor}Oral Talk}}
 \resumeSubHeadingListEnd
 
 %-----------INTERNSHIPS-----------
@@ -137,11 +137,11 @@
     {Tencent}{Jun. 2026 -- Dec. 2026}
     {Algorithm Researcher $\cdot$ CSIG: YouTu Lab \& ima}{Shenzhen, China}
     \resumeItemListStart
-      \resumeItem{\textbf{Data Pipeline (CDE):} Built a data curation pipeline combining spherical clustering (DP-vMF-Means) and uncertainty (NLL) sampling with novelty- and coverage-aware active labeling; cut SFT data by \textbf{50\%} and \textbf{128-H20 GPU} training time by \textbf{54\%} (24h $\rightarrow$ 11h) while retaining \textbf{99.3\%} overall benchmark performance to ship \textbf{v4.0.1}, and generalized to Qwen-3.5-0.8B at half compute (-51.4\%) with a \textbf{+0.70~pp} gain in page-weighted overall score.}
-      \resumeItem{\textbf{Annotation Overhaul:} Unified the layout spec to resolve historical label conflicts and built a VLM-agent pipeline to re-label legacy data; trained a single model on \textbf{$\sim$80k} samples (\textbf{64 H20 GPUs}) surpassing the 1M-sample v4.0.1 baseline \textbf{without ensemble}---lifting 7-benchmark mean layout F1 from 88.62\% to \textbf{91.25\% (+2.63~pp)} and unmodified subtasks: caption grouping (\textbf{+5.52~pp} to \textbf{94.81\%}), title hierarchy (\textbf{96.55\%}), and parse-type (\textbf{99.33\%}).}
+      \resumeItem{\textbf{Data Pipeline (CDE):} Built a data curation pipeline combining spherical clustering (DP-vMF-Means) and uncertainty (NLL) sampling with novelty- and coverage-aware active labeling; cut SFT data by \textbf{50\%} and \textbf{128-H20 GPU} training time by \textbf{54\%} (24h $\rightarrow$ 11h) while retaining \textbf{99.3\%} overall benchmark performance to ship \textbf{v4.0.1}, and generalized to Qwen-3.5-0.8B at half compute ($-$51.4\%) with a \textbf{+0.70~pp} gain in page-weighted overall score.}
+      \resumeItem{\textbf{Annotation Overhaul:} Unified the layout spec to resolve historical label conflicts and built a VLM-agent pipeline to re-label legacy data; trained a single model on \textbf{$\sim$80k} samples (\textbf{64 H20 GPUs}) surpassing the 1M-sample v4.0.1 baseline \textbf{without ensemble}---lifting 7-benchmark mean layout F1 from 88.62\% to \textbf{91.25\% (+2.63~pp)} and boosting unmodified subtasks: caption grouping (\textbf{+5.52~pp} to \textbf{94.81\%}), title hierarchy (\textbf{96.55\%}), and parse-type accuracy (\textbf{99.33\%}).}
       \resumeItem{\textbf{GRPO:} Addressed coarse page-level reward attribution in sequence generation by pairing clipped importance sampling (CISPO) with \textbf{Group-Relative Box Credit Assignment (GBCA)} for box- and class-token advantages; pushed all-class layout Macro-F1 to \textbf{85.89\%} (+1.77~pp over SFT; \textbf{+7.09~pp} over v4.0.1), boosting long-tail stamps (\textbf{+14.87~pp}), chemical structures (\textbf{+2.64~pp}), code blocks (\textbf{+1.87~pp}), and logic/data charts (\textbf{+1.20--1.71~pp}).}
-      \resumeItem{\textbf{v4.1.0 Launch \& Parsing Optimization:} Shipped in \textbf{v4.1.0}, lifting all four \textbf{end-to-end (layout + recognition)} metrics over v4.0.1---reading-order LCS to \textbf{94.85\% (+0.31~pp)}, table TEDS to \textbf{93.04\% (+0.40~pp)}, formula CDM to \textbf{93.72\% (+0.94~pp)}, and title F1 to \textbf{80.23\% (+0.31~pp)}; added PDF text-layer fusion and high-res tiling in the SDK, reusing PDF text on 83.5\% of text boxes, cutting formula/chemical misses (5.0\% $\rightarrow$ \textbf{0\%}), and lifting newspaper F1 (57.0\% $\rightarrow$ \textbf{78.6\%}).}
-      \resumeItem{\textbf{Document Routing RSI:} Built a 0.8B multi-label router with constrained decoding to dispatch pages between rule (120ms/page) and VLM parsing (1400ms/page), paired with an automated \textbf{RSI} loop combining error bucketing, counterfactual pair synthesis, dual-VLM auditing, and Model Soups; reached \textbf{99.17\%} exact match on 2.9k pages over 20+ rounds (\textbf{+1.89~pp} on layout routing, \textbf{+1.49~pp} on chart recognition) with zero E2E regressions.}
+      \resumeItem{\textbf{v4.1.0 Launch \& Parsing Optimization:} Delivered \textbf{v4.1.0}, lifting all four \textbf{end-to-end (layout + recognition)} metrics over v4.0.1---reading-order LCS to \textbf{94.85\% (+0.31~pp)}, table TEDS to \textbf{93.04\% (+0.40~pp)}, formula CDM to \textbf{93.72\% (+0.94~pp)}, and title F1 to \textbf{80.23\% (+0.31~pp)}; added PDF text-layer fusion and high-res tiling in the SDK, reusing PDF text on 83.5\% of text boxes, cutting formula/chemical misses (5.0\% $\rightarrow$ \textbf{0\%}), and lifting newspaper F1 (57.0\% $\rightarrow$ \textbf{78.6\%}).}
+      \resumeItem{\textbf{Document Routing RSI:} Built a 0.8B multi-label router with constrained decoding to dispatch pages between rule-based (120ms/page) and VLM parsing (1400ms/page), paired with an automated self-evolving (\textbf{RSI}) loop combining error bucketing, counterfactual pair synthesis, dual-VLM auditing, and Model Soups; reached \textbf{99.17\%} exact match on 2.9k pages over 20+ rounds (\textbf{+1.89~pp} on layout routing, \textbf{+1.49~pp} on chart recognition) with zero E2E regressions.}
     \resumeItemListEnd
 \resumeSubHeadingListEnd
 
