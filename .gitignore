@@ -28,3 +28,6 @@ dist/
 # OS & Agent local files
 .DS_Store
 CLAUDE.md
+
+# Private interview slide deck (internal use only; never publish to GitHub Pages)
+/slides/

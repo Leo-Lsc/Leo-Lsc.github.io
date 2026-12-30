@@ -66,6 +66,7 @@ import ThemeToggle from "./ThemeToggle.astro";
   <!-- Mobile dropdown -->
   <div
     id="mobile-menu"
+    inert
     class="md:hidden overflow-hidden transition-[max-height,opacity] duration-200 ease-out opacity-0"
     style="max-height: 0;"
   >
@@ -119,6 +120,7 @@ import ThemeToggle from "./ThemeToggle.astro";
     function setMenuOpen(next: boolean) {
       if (!menuBtn || !mobileMenu || !openIcon || !closeIcon || isOpen === next) return;
       isOpen = next;
+      mobileMenu.inert = !isOpen;
       mobileMenu.style.maxHeight = isOpen ? `${mobileMenu.scrollHeight}px` : "0";
       mobileMenu.classList.toggle("opacity-100", isOpen);
       mobileMenu.classList.toggle("opacity-0", !isOpen);

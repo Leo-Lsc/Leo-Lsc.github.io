@@ -31,8 +31,8 @@
 \addtolength{\oddsidemargin}{-0.58in}
 \addtolength{\evensidemargin}{-0.58in}
 \addtolength{\textwidth}{1.16in}
-\addtolength{\topmargin}{-0.68in}
-\addtolength{\textheight}{1.36in}
+\addtolength{\topmargin}{-0.73in}
+\addtolength{\textheight}{1.46in}
 \urlstyle{same}
 
 \raggedbottom
@@ -42,12 +42,12 @@
 
 %----------SECTION FORMATTING----------
 \titleformat{\section}{
-  \vspace{-3pt}\color{ink}\scshape\raggedright\large\bfseries
-}{}{0em}{}[\vspace{1pt}{\color{rulecolor}\titlerule[0.5pt]}\vspace{-5pt}]
+  \vspace{-5pt}\color{ink}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\vspace{1pt}{\color{rulecolor}\titlerule[0.5pt]}\vspace{-6pt}]
 
 %----------CUSTOM COMMANDS----------
 \newcommand{\resumeItem}[1]{
-  \item\small{\color{ink}#1\vspace{-1pt}}
+  \item\small{\color{ink}#1\vspace{-1.5pt}}
 }
 
 \newcommand{\resumeSubheading}[4]{
@@ -55,7 +55,7 @@
     \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{\color{ink}#1} & {\small\color{muted}#2} \\
       {\small\itshape\color{muted}#3} & {\small\itshape\color{muted}#4} \\
-    \end{tabular*}\vspace{-5pt}
+    \end{tabular*}\vspace{-5.5pt}
 }
 
 \newcommand{\pubEntry}[4]{
@@ -64,7 +64,7 @@
       \textbf{\color{ink}#1} & {\small\textbf{\color{ink}\begin{tabular}[t]{@{}r@{}}#2\end{tabular}}}
     \end{tabularx}\par\vspace{1.5pt}
     {\small\color{muted}#3}\par\vspace{2pt}
-    {\footnotesize #4}\vspace{3pt}
+    {\footnotesize #4}\vspace{2pt}
 }
 
 \definecolor{dotcolor}{HTML}{A1A1AA}
@@ -76,7 +76,7 @@
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in, itemsep=1.5pt, topsep=2pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in, itemsep=1.2pt, topsep=2pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 %-------------------------------------------
@@ -94,7 +94,7 @@
         \href{https://github.com/Leo-Lsc}{\color{muted}\faGithub\ github.com/Leo-Lsc}
     }
 \end{center}
-\vspace{-4pt}
+\vspace{-6pt}
 
 %-----------EDUCATION-----------
 \section{Education}
@@ -121,7 +121,7 @@
     {SimulCost: A Cost-Aware Benchmark and Toolkit for Automating Physics Simulations with LLMs}
     {ICML 2026}
     {Yadi Cao\textsuperscript{\textdagger}, \underline{\textbf{\color{ink}Sicheng Lai}}\textsuperscript{\textdagger}, Jiahe Huang\textsuperscript{\textdagger}, Yang Zhang\textsuperscript{\textdagger}, Zach Lawrence\textsuperscript{\textdagger}, Rohan Bhakta\textsuperscript{\textdagger}, Izzy F. Thomas\textsuperscript{\textdagger}, Mingyun Cao\textsuperscript{\textdagger}, Chung-Hao Tsai, Zihao Zhou, Yidong Zhao, Hao Liu, Alessandro Marinoni, Alexey Arefiev, and Rose Yu\textsuperscript{*}}
-    {\href{https://icml.cc/virtual/2026/poster/60755}{\color{linkcolor}ICML Poster} \sep \href{https://arxiv.org/abs/2603.20253}{\color{linkcolor}arXiv} \sep \href{https://github.com/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Code} \sep \href{https://huggingface.co/datasets/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Dataset} \sep \href{https://sichenglai.com/SimulCost-Website/}{\color{linkcolor}Project Website}}
+    {\href{https://proceedings.mlr.press/v306/cao26g.html}{\color{linkcolor}PMLR} \sep \href{https://arxiv.org/abs/2603.20253}{\color{linkcolor}arXiv} \sep \href{https://github.com/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Code} \sep \href{https://huggingface.co/datasets/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Dataset} \sep \href{https://sichenglai.com/SimulCost-Website/}{\color{linkcolor}Project Website}}
 
   \pubEntry
     {Both Text and Images Leaked! A Systematic Analysis of Data Contamination in Multimodal LLM}
@@ -137,22 +137,23 @@
     {Tencent}{Jun. 2026 -- Dec. 2026}
     {Algorithm Researcher $\cdot$ CSIG: YouTu Lab \& ima}{Shenzhen, China}
     \resumeItemListStart
-      \resumeItem{\textbf{Data Pipeline (CDE):} Built a data curation pipeline combining spherical clustering (DP-vMF-Means) and uncertainty (NLL) sampling with novelty- and coverage-aware active labeling; cut SFT data by \textbf{50\%} and \textbf{128-H20 GPU} training time by \textbf{54\%} (24h $\rightarrow$ 11h) while retaining \textbf{99.3\%} overall benchmark performance to ship \textbf{v4.0.1}, and generalized to Qwen-3.5-0.8B at half compute ($-$51.4\%) with a \textbf{+0.70~pp} gain in page-weighted overall score.}
-      \resumeItem{\textbf{Annotation Overhaul:} Unified the layout spec to resolve historical label conflicts and built a VLM-agent pipeline to re-label legacy data; trained a single model on \textbf{\textasciitilde80k} samples (\textbf{64 H20 GPUs}) surpassing the 1M-sample v4.0.1 baseline \textbf{without weight averaging}---lifting 7-benchmark mean layout F1 from 88.62\% to \textbf{91.25\% (+2.63~pp)} and boosting unmodified subtasks: caption grouping (\textbf{+5.52~pp} to \textbf{94.81\%}), title hierarchy (\textbf{96.55\%}), and parse-type accuracy (\textbf{99.33\%}).}
+      \resumeItem{\textbf{Data Pipeline (CDE):} Clustered page layouts with DP-vMF-Means, adjusted sampling rates by model negative log-likelihood (NLL), and prioritized new pages for annotation by novelty and coverage. With \textbf{50\%} less data on \textbf{128 H20 GPUs}, training time fell from 24 to 11 hours (\textbf{54\%}) while retaining \textbf{99.3\%} of the mean baseline score for v4.0.1. On Qwen3.5-0.8B, halving the data cut training time from 7 to 4 hours and raised the page-weighted score from 82.90\% to 83.60\% (\textbf{+0.70~pp}).}
+      \resumeItem{\textbf{Annotation Overhaul:} Unified the layout spec to resolve historical label conflicts and built a VLM-agent pipeline to re-label legacy data; trained a single model on \textbf{\textasciitilde80k} samples (\textbf{64 H20 GPUs}) surpassing the 1M-sample v4.0.1 baseline \textbf{without weight averaging}---lifting mean layout F1 across seven benchmarks from 88.62\% to \textbf{91.25\% (+2.63~pp)}. With unchanged labels, caption grouping F1 rose to \textbf{94.81\% (+5.52~pp)} and title hierarchy F1 to \textbf{96.55\% (+0.21~pp)}.}
       \resumeItem{\textbf{GRPO:} Addressed coarse page-level reward attribution in sequence generation by pairing clipped importance sampling (CISPO) with \textbf{Group-Relative Box Credit Assignment (GBCA)} for box- and class-token advantages; pushed all-class layout Macro-F1 to \textbf{85.89\%} (+1.77~pp over SFT; \textbf{+7.09~pp} over v4.0.1), boosting long-tail stamps (\textbf{+14.87~pp}), chemical structures (\textbf{+2.64~pp}), code blocks (\textbf{+1.87~pp}), and logic/data charts (\textbf{+1.20--1.71~pp}).}
-      \resumeItem{\textbf{v4.1.0 Launch \& Parsing Optimization:} Delivered \textbf{v4.1.0}, lifting all four \textbf{end-to-end (layout + recognition)} metrics over v4.0.1---reading-order LCS to \textbf{94.85\% (+0.31~pp)}, table TEDS to \textbf{93.04\% (+0.40~pp)}, formula CDM to \textbf{93.72\% (+0.94~pp)}, and title F1 to \textbf{80.23\% (+0.31~pp)}; added PDF text-layer fusion and high-res tiling in the SDK, reusing PDF text on 83.5\% of text boxes, cutting formula/chemical misses (5.0\% $\rightarrow$ \textbf{0\%}), and lifting newspaper F1 (57.0\% $\rightarrow$ \textbf{78.6\%}).}
-      \resumeItem{\textbf{Document Routing RSI:} Built a 0.8B multi-label router with constrained decoding to dispatch pages between rule-based (120ms/page) and VLM parsing (1400ms/page), paired with an automated self-evolving (\textbf{RSI}) loop combining error bucketing, counterfactual pair synthesis, dual-VLM auditing, and \textbf{weight averaging}; reached \textbf{99.17\%} exact match on 2.9k pages over 20+ rounds (\textbf{+1.89~pp} on layout routing, \textbf{+1.49~pp} on chart recognition) with zero E2E regressions.}
+      \resumeItem{\textbf{v4.1.0 Launch \& Parsing Optimization:} Improved all four \textbf{end-to-end (layout + recognition)} metrics over v4.0.1---reading-order LCS to \textbf{94.85\% (+0.31~pp)}, table TEDS to \textbf{93.04\% (+0.40~pp)}, formula CDM to \textbf{93.72\% (+0.94~pp)}, and title F1 to \textbf{80.23\% (+0.31~pp)}; added PDF text-layer fusion and high-res tiling in the SDK, reusing PDF text in 83.5\% of text boxes on eligible pages, cutting formula/chemical misses (5.0\% $\rightarrow$ \textbf{0\%}), and lifting newspaper F1 (57.0\% $\rightarrow$ \textbf{78.6\%}).}
+      \resumeItem{\textbf{Document Routing RSI:} Built a 0.8B multi-label router with constrained decoding to dispatch pages between rule-based (120~ms/page) and VLM parsing (1,400~ms/page), paired with an automated self-evolving (\textbf{RSI}) loop combining error bucketing, counterfactual pair synthesis, dual-VLM auditing, and \textbf{weight averaging}; reached \textbf{99.17\%} exact match on 2.9k pages over 20+ rounds (\textbf{+1.89~pp} on layout routing, \textbf{+1.49~pp} on chart recognition) with zero E2E regressions.}
     \resumeItemListEnd
 \resumeSubHeadingListEnd
 
-%-----------HONORS-----------
-\section{Honors \& Awards}
+%-----------HONORS & TEACHING-----------
+\section{Honors \& Teaching}
 \vspace{1pt}
 \noindent
 \begin{tabular*}{1.0\textwidth}{@{\extracolsep{\fill}}l r}
-  \textbf{\color{ink}Outstanding Graduate}, CUHK-Shenzhen & {\small\color{muted}2026} \\[3pt]
-  \textbf{\color{ink}Dean's List}, CUHK-Shenzhen & {\small\color{muted}2022 -- 2025} \\[3pt]
-  \textbf{\color{ink}Undergraduate Research Awards}, CUHK-Shenzhen & {\small\color{muted}2024 -- 2025}
+  \textbf{\color{ink}Outstanding Graduate}, CUHK-Shenzhen & {\small\color{muted}2026} \\[2pt]
+  \textbf{\color{ink}Dean's List}, CUHK-Shenzhen & {\small\color{muted}2022 -- 2025} \\[2pt]
+  \textbf{\color{ink}Undergraduate Research Awards}, CUHK-Shenzhen & {\small\color{muted}2024 -- 2025} \\[2pt]
+  \textbf{\color{ink}Undergraduate Teaching Fellow} {\small\color{muted}(STA2001 Probability and Statistics I)}, CUHK-Shenzhen & {\small\color{muted}Spring 2024}
 \end{tabular*}
 
 %-----------TECHNICAL SKILLS (OPTIONAL SKELETON)-----------

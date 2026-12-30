@@ -122,9 +122,20 @@ import { updates } from "../data/content";
           ICML 2026 (Poster)
         </p>
         <p class="text-[13.5px] text-text-secondary mb-3.5 leading-relaxed">
-          <span class="font-medium text-text-primary">TL;DR</span>&nbsp; A cost-aware benchmark and toolkit for LLM-guided simulation parameter tuning — measuring both accuracy and simulation compute across 13 physics simulators in fluid dynamics, solid mechanics, and plasma physics.
+          <span class="font-medium text-text-primary">TL;DR</span>&nbsp; SimulCost evaluates how accurately and efficiently LLMs tune physics simulations. The main benchmark measures computational cost analytically for 11 solvers and reports wall-clock time separately for a twelfth, EPOCH.
         </p>
         <div class="flex flex-wrap gap-2">
+          <a
+            href="https://proceedings.mlr.press/v306/cao26g.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full
+                   border border-border bg-bg-secondary text-text-primary
+                   hover:border-border-strong hover:text-accent
+                   transition-colors duration-150"
+          >
+            PMLR
+          </a>
           <a
             href="https://arxiv.org/abs/2603.20253"
             target="_blank"
@@ -134,7 +145,7 @@ import { updates } from "../data/content";
                    hover:border-border-strong hover:text-accent
                    transition-colors duration-150"
           >
-            Paper
+            arXiv
           </a>
           <a
             href="https://github.com/Rose-STL-Lab/SimulCost-Bench"

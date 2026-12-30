@@ -48,15 +48,15 @@
 \addtolength{\oddsidemargin}{-0.58in}
 \addtolength{\evensidemargin}{-0.58in}
 \addtolength{\textwidth}{1.16in}
-\addtolength{\topmargin}{-0.68in}
-\addtolength{\textheight}{1.36in}
+\addtolength{\topmargin}{-0.71in}
+\addtolength{\textheight}{1.42in}
 \urlstyle{same}
 
 \raggedbottom
 \setlength{\tabcolsep}{0in}
 \setlength{\parindent}{0pt}
 \emergencystretch=1.5em
-\linespread{1.11}
+\linespread{1.08}
 \color{ink}
 
 %----------SECTION FORMATTING----------
@@ -84,7 +84,7 @@
       \textbf{\color{ink}#1} & {\small\textbf{\color{ink}\begin{tabular}[t]{@{}r@{}}#2\end{tabular}}}
     \end{tabularx}\par\vspace{1.5pt}
     {\small\color{muted}#3}\par\vspace{2pt}
-    {\footnotesize #4}\vspace{4pt}
+    {\footnotesize #4}\vspace{2.5pt}
 }
 
 \definecolor{dotcolor}{HTML}{A1A1AA}
@@ -96,7 +96,7 @@
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in, itemsep=1.5pt, topsep=2pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in, itemsep=1.2pt, topsep=2pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
 
 %-------------------------------------------
@@ -141,7 +141,7 @@
     {SimulCost: A Cost-Aware Benchmark and Toolkit for Automating Physics Simulations with LLMs}
     {ICML 2026}
     {Yadi Cao\textsuperscript{\textdagger}, \underline{\textbf{\color{ink}Sicheng Lai}}\textsuperscript{\textdagger}, Jiahe Huang\textsuperscript{\textdagger}, Yang Zhang\textsuperscript{\textdagger}, Zach Lawrence\textsuperscript{\textdagger}, Rohan Bhakta\textsuperscript{\textdagger}, Izzy F. Thomas\textsuperscript{\textdagger}, Mingyun Cao\textsuperscript{\textdagger}, Chung-Hao Tsai, Zihao Zhou, Yidong Zhao, Hao Liu, Alessandro Marinoni, Alexey Arefiev, and Rose Yu\textsuperscript{*}}
-    {\href{https://icml.cc/virtual/2026/poster/60755}{\color{linkcolor}ICML Poster} \sep \href{https://arxiv.org/abs/2603.20253}{\color{linkcolor}arXiv} \sep \href{https://github.com/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Code} \sep \href{https://huggingface.co/datasets/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Dataset} \sep \href{https://sichenglai.com/SimulCost-Website/}{\color{linkcolor}Project Website}}
+    {\href{https://proceedings.mlr.press/v306/cao26g.html}{\color{linkcolor}PMLR} \sep \href{https://arxiv.org/abs/2603.20253}{\color{linkcolor}arXiv} \sep \href{https://github.com/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Code} \sep \href{https://huggingface.co/datasets/Rose-STL-Lab/SimulCost-Bench}{\color{linkcolor}Dataset} \sep \href{https://sichenglai.com/SimulCost-Website/}{\color{linkcolor}Project Website}}
 
   \pubEntry
     {Both Text and Images Leaked! A Systematic Analysis of Data Contamination in Multimodal LLM}
@@ -157,22 +157,23 @@
     {腾讯}{2026.06 -- 2026.12}
     {算法研究员\enspace$\cdot$\enspace CSIG: 优图实验室 \& ima}{深圳}
     \resumeItemListStart
-      \resumeItem{\textbf{数据管线 CDE：}\hspace{0.15em}结合球面聚类（DP-vMF-Means）与不确定性（NLL）采样筛选训练语料，融合样本新颖度与覆盖度构建无标签数据的主动标注排序机制；在 \textbf{128 卡 H20} 上削减 \textbf{50\%} 数据、缩短 \textbf{54\%} 训练耗时（24h $\rightarrow$ 11h），保留 \textbf{99.3\%} 全基准性能支撑 \textbf{4.0.1} 上线；迁移至 Qwen-3.5-0.8B 在减半算力（$-$51.4\%）下全基准综合性能反超 \textbf{+0.70~pp}。}
-      \resumeItem{\textbf{标注体系重构：}\hspace{0.15em}针对历史版面语料的标注歧义与规则冲突，重新制定统一的版面标注规范，搭建多模态 Agent 自动化审查管线完成存量数据回刷；仅用约 \textbf{80k} 样本在 \textbf{64 卡 H20} 上微调单模型，\textbf{无需权重平均}即全面超越百万级数据训练的 4.0.1 基线——7 大版面测试集平均 F1 由 88.62\% 升至 \textbf{91.25\%（+2.63~pp）}，并同步推高未改标的其余子任务上限，图文群组关系 F1 提升 \textbf{+5.52~pp} 至 \textbf{94.81\%}（标题层级识别 F1 达 \textbf{96.55\%}、解析场景分类准确率达 \textbf{99.33\%}）。}
+      \resumeItem{\textbf{数据管线 CDE：}\hspace{0.15em}用球面聚类（DP-vMF-Means）刻画版式分布，按模型负对数似然（NLL）调整各簇采样比例，按版式新颖度与标注覆盖度筛选待标注页面。业务模型在 \textbf{128 张 H20} 上减少 \textbf{50\%} 训练数据，耗时从 24 小时降至 11 小时（缩短 \textbf{54\%}），保留全量训练平均得分的 \textbf{99.3\%}，用于 4.0.1 上线。开源千问 Qwen3.5-0.8B 同样使用一半数据，耗时从 7 小时降至 4 小时，按评测页数加权的综合得分从 82.90\% 升至 83.60\%（\textbf{+0.70~pp}）。}
+      \resumeItem{\textbf{标注体系重构：}\hspace{0.15em}针对历史版面语料的标注歧义与规则冲突，重新制定统一的版面标注规范，搭建多模态 Agent 自动化审查管线完成存量数据回刷；仅用约 \textbf{80k} 样本在 \textbf{64 卡 H20} 上微调单模型，\textbf{无需权重平均}即全面超越百万级数据训练的 4.0.1 基线——7 大版面测试集平均 F1 由 88.62\% 升至 \textbf{91.25\%（+2.63~pp）}，图文群组关系和标题层级识别沿用原标注，F1 分别升至 \textbf{94.81\%（+5.52~pp）}和 \textbf{96.55\%（+0.21~pp）}。}
       \resumeItem{\textbf{GRPO：}\hspace{0.15em}针对整页序列奖励难以精准归因至单框的问题，结合截断重要性采样（CISPO）设计\textbf{组内相对框级信用分配（GBCA）}，细化为框级与类别词元级优势；在 SFT 基线上将版面全类别 Macro-F1 推至 \textbf{85.89\%}（+1.77~pp，较 4.0.1 累计 \textbf{+7.09~pp}），其中长尾印章类 F1 提升 \textbf{+14.87~pp}，化学结构式、代码块与逻辑/数据图表分别提升 \textbf{+2.64~pp}、\textbf{+1.87~pp} 与 \textbf{+1.20$\sim$1.71~pp}。}
-      \resumeItem{\textbf{4.1.0 上线与解析优化：}\hspace{0.15em}交付 \textbf{4.1.0} 线上版本，\textbf{端到端（版面+识别）}四大核心指标较 4.0.1 全面提升——阅读顺序 LCS 达 \textbf{94.85\%（+0.31~pp）}、表格 TEDS 达 \textbf{93.04\%（+0.40~pp）}、公式 CDM 达 \textbf{93.72\%（+0.94~pp）}、标题层级 F1 达 \textbf{80.23\%（+0.31~pp）}；于推理引擎实现框级 PDF 文本层融合与高分辨率长图切分，可用页复用 83.5\% 文字框降延迟，公式与化学结构式漏判由 5.0\% 降至 \textbf{0\%}，报纸版面 F1 由 57.0\% 升至 \textbf{78.6\%}。}
-      \resumeItem{\textbf{解析路由 RSI：}\hspace{0.15em}面向轻量工程解析（120ms/页）与深度模型解析（1400ms/页）的在线分流，基于 0.8B 视觉模型与约束解码构建多标签路由分类器，设计涵盖错因归类、反事实成对合成、双模型盲审与\textbf{权重平均}的自演化迭代闭环；经 20 余轮演进于 2.9k 页评测集达 \textbf{99.17\%} 精确匹配率（版面路由 \textbf{+1.89~pp}、图表识别 \textbf{+1.49~pp}）且线上端到端零回退。}
+      \resumeItem{\textbf{4.1.0 上线与解析优化：}\hspace{0.15em}\textbf{端到端（版面+识别）}四项指标均优于 4.0.1，阅读顺序 LCS 达 \textbf{94.85\%（+0.31~pp）}、表格 TEDS 达 \textbf{93.04\%（+0.40~pp）}、公式 CDM 达 \textbf{93.72\%（+0.94~pp）}、标题层级 F1 达 \textbf{80.23\%（+0.31~pp）}；在推理引擎中实现框级 PDF 文本层融合与高分辨率长图切分，在文本层可用的页面复用 83.5\% 的文字框，公式与化学结构式漏判由 5.0\% 降至 \textbf{0\%}，报纸版面 F1 由 57.0\% 升至 \textbf{78.6\%}。}
+      \resumeItem{\textbf{解析路由 RSI：}\hspace{0.15em}面向轻量工程解析（120~ms/页）与深度模型解析（1,400~ms/页）的在线分流，基于 0.8B 视觉模型与约束解码构建多标签路由分类器，设计涵盖错因归类、反事实成对合成、双模型盲审与\textbf{权重平均}的自演化迭代闭环；经 20 余轮演进于 2.9k 页评测集达 \textbf{99.17\%} 精确匹配率（版面路由 \textbf{+1.89~pp}、图表识别 \textbf{+1.49~pp}）且线上端到端零回退。}
     \resumeItemListEnd
 \resumeSubHeadingListEnd
 
-%-----------HONORS-----------
-\section{荣誉奖项}
+%-----------HONORS & TEACHING-----------
+\section{荣誉与教学}
 \vspace{1pt}
 \noindent
 \begin{tabular*}{1.0\textwidth}{@{\extracolsep{\fill}}l r}
-  \textbf{\color{ink}杰出毕业生}{\small\color{muted}，香港中文大学（深圳）} & {\small\color{muted}2026} \\[3pt]
-  \textbf{\color{ink}院长嘉许名单}{\small\color{muted}，香港中文大学（深圳）} & {\small\color{muted}2022 -- 2025} \\[3pt]
-  \textbf{\color{ink}本科生科研奖}{\small\color{muted}，香港中文大学（深圳）} & {\small\color{muted}2024 -- 2025}
+  \textbf{\color{ink}杰出毕业生}{\small\color{muted}，香港中文大学（深圳）} & {\small\color{muted}2026} \\[2pt]
+  \textbf{\color{ink}院长嘉许名单}{\small\color{muted}，香港中文大学（深圳）} & {\small\color{muted}2022 -- 2025} \\[2pt]
+  \textbf{\color{ink}本科生科研奖}{\small\color{muted}，香港中文大学（深圳）} & {\small\color{muted}2024 -- 2025} \\[2pt]
+  \textbf{\color{ink}本科生助教}{\small\color{muted}（STA2001 概率及统计 I），香港中文大学（深圳）} & {\small\color{muted}2024 春}
 \end{tabular*}
 
 %-----------TECHNICAL SKILLS (OPTIONAL SKELETON)-----------
